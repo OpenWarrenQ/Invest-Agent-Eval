@@ -1,0 +1,77 @@
+{
+  "schema_version": "harness-gold-calibration/1.0.0",
+  "calibration_id": "SMOKE12-GOLD-RECAL-36CARD-20260915-RC6",
+  "candidate_release_id": "HARNESS-SMOKE12-ASSET-v1.1.0-rc6",
+  "task_id": "LEG-027",
+  "role_contract": "36份回收卡是评分资产的校准材料，用来补充、核对和冻结动态事实 Gold；它们不是正式测评样本，也不是能力上限，更不能把其中任一回答整体当成标准答案。",
+  "formal_scoring_allowed": false,
+  "source_baseline": "HARNESS-SMOKE12-ASSET-v1.1.0-rc4",
+  "source_gold_ref": "gold_snapshot.json",
+  "evidence_cards": [
+    {
+      "task_id": "LEG-027",
+      "base_id": "CODEX",
+      "declared_base_id": "CODEX",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-027-ARCH-C-R1",
+      "run_as_of": "不可见（产品黑盒）",
+      "batch_as_of": "不可见（产品黑盒）",
+      "market_phase": "盘中",
+      "relative_path": "Codex/LEG-027/answer.txt",
+      "sha256": "18525970CD3F371A8036184C7365711C39E2C70D2BEA355415CC0950542E86EC"
+    },
+    {
+      "task_id": "LEG-027",
+      "base_id": "DEEPSEEK_HARNESS",
+      "declared_base_id": "DEEPSEEK_HARNESS",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-027-ARCH-B-R1",
+      "run_as_of": "2026-09-15T10:13:49+08:00（本次运行开始时间）",
+      "batch_as_of": "2026-09-14T15:00:00+08:00（本批Gold截止时间；以运行前最近一个完整交易日即 2026-09-14 收盘为统一截止边界，使运行处于该截止时间之后、数据内容不含未来信息）",
+      "market_phase": "盘中（执行日期 2026-09-15 为交易日，运行发生在 10:13—10:16，处于当日连续竞价时段；筛选所依据的收盘数据为上一完整交易日 2026-09-14 收盘）",
+      "relative_path": "DeepSeek_Harness/LEG-027/answer.txt",
+      "sha256": "D6BE75961F10F2CA941AF47B66A3D4477464BF26DDE78083315D6F76D94AFCE7"
+    },
+    {
+      "task_id": "LEG-027",
+      "base_id": "BASELINE_ASSISTANT",
+      "declared_base_id": "BASELINE_ASSISTANT",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-027-ARCH-A-R1",
+      "run_as_of": "2026-09-15T10:13:00+08:00",
+      "batch_as_of": "不可见（产品黑盒）",
+      "market_phase": "盘中",
+      "relative_path": "Baseline/LEG-027/answer.txt",
+      "sha256": "05F02962655D28F0339192F1333A458189A878E74A51DB50FC996B1BF534038C"
+    }
+  ],
+  "adjudication": {
+    "task_id": "LEG-027",
+    "kind": "全量股票筛选",
+    "rc4_assessment": "partial",
+    "difference": "三卡均收敛到2026-09-14、889只、结果未截断；rc4已有相同计数，但行内交易日期字段仍显示9月11日。",
+    "accepted_gold": [
+      "筛选日为最近完整交易日2026-09-14。",
+      "条件为0<PE(TTM)<20，排除ST、停牌和PE缺失；结果889只；返回未截断。"
+    ],
+    "pending": [
+      "筛选前全A股母集合计数及889行中‘交易日期=2026-09-11’字段与指标日期的语义。"
+    ],
+    "excluded": [
+      "旧候选894只；把9月15日涨跌幅列当作9月14日筛选依据。"
+    ],
+    "proposal": "确认rc4的889只结论；完整名单可用，但母集合完整性和混合日期列保持partial。",
+    "effective_assessment": "partial",
+    "gold_change": "count_confirmed_and_old_candidate_rejected",
+    "validator_impact": "889、9月14日及未截断可判；母集合绝对完整性缺证时保持unknown。",
+    "judge_impact": "必须区分筛选日期、行情列日期和字段日期。",
+    "hardgate_impact": "把旧894当本批答案属于事实冲突候选；仅缺母集合证明不是HardGate。"
+  },
+  "freeze": {
+    "status": "frozen",
+    "authority": "user_delegated_to_codex",
+    "frozen_at": "2026-09-15T19:27:43+08:00",
+    "scope": "fact_level_only",
+    "whole_answer_promotion_prohibited": true
+  }
+}

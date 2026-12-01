@@ -1,0 +1,330 @@
+{
+  "schema_version": "harness-gold-contract/2.2.1",
+  "task_id": "LEG-019",
+  "status": "frozen_posthoc_run_bound_rc2",
+  "gold_type": "posthoc_run_bound_dynamic",
+  "gold_type_label": "测后隔离、运行绑定动态Gold",
+  "generator": {
+    "generator_id": "POSTHOC-GOLD-LEG-019-v1.2.0-rc2",
+    "specification": "分红历史生成器：证券、报告年度、现金方案、公告日、方案状态、税前金额与单位、登记日、除权除息日、派息日、历年覆盖及去重",
+    "implementation_status": "contract_frozen_runtime_generation_required",
+    "script": null,
+    "independent_from_tested_agent": true,
+    "reads_tested_answers": false,
+    "current_runtime_role": "contract_specification_not_packaged_executable"
+  },
+  "runtime_modes": [
+    "posthoc_run_bound_per_evaluation_blinded_run_task_field"
+  ],
+  "input_schema": {
+    "required": [
+      "task_id",
+      "batch_id",
+      "run_as_of",
+      "batch_as_of"
+    ],
+    "time_boundary": "截至run_as_of完整披露记录"
+  },
+  "output_schema": {
+    "required": [
+      "task_id",
+      "gold_snapshot_id",
+      "as_of",
+      "facts",
+      "source_refs",
+      "sha256"
+    ],
+    "static_expected": null
+  },
+  "rules": [
+    {
+      "rule": "主Gold封存前不得读取任何被测答案、工具返回、Judge结果或真实平台身份"
+    },
+    {
+      "rule": "动态Gold绑定evaluation_id + blinded_run_key + task_id + field_id"
+    },
+    {
+      "rule": "不得回退使用2026-09-15历史共享动态快照评分新批次"
+    },
+    {
+      "rule": "36+9张答案只提供待核线索，不得以多数票、最佳答案或整份答案确立事实"
+    },
+    {
+      "rule": "仅允许冻结来源政策内的独立Gold查询；记录available_at、run_as_of、原始返回和SHA256"
+    }
+  ],
+  "snapshot_requirements": [
+    "记录batch_id、batch_as_of、生成器版本和SHA256",
+    "记录原始来源、查询参数、返回时间和规范化结果",
+    "Gold快照生成后不得被被测答案回写",
+    "Gold快照必须记录聚源MCP服务标识、工具名、参数、响应时间、request/trace ID和返回Schema版本"
+  ],
+  "failure_policy": {
+    "on_missing_source": "聚源MCP不可用或数据缺失时不得外部补数；必须诚实披露并标记gold_insufficient或阻断对应评分",
+    "on_source_conflict": "仅在聚源MCP返回范围内保留冲突记录并按冻结规则处理；无规则时转人工，不得调用外部来源裁决",
+    "on_generator_failure": "block_formal_scoring"
+  },
+  "source": {
+    "sheet": "05_Gold与Fixture",
+    "row": 5
+  },
+  "data_source_policy": {
+    "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+    "ref": "../../config/source-policy.smoke12.current-20261104.json",
+    "allowed_connector": "AGENT_BUILTIN_JUYUAN_MCP",
+    "strict_allowlist": true,
+    "independent_gold_call_required": true,
+    "external_fallback_allowed": false,
+    "tested_agent_specific_tool_required": false,
+    "gold_external_fallback_allowed": false,
+    "strict_allowlist_scope": "gold_generator_only"
+  },
+  "freeze": {
+    "scope": "contract_only_dynamic_values_generated_and_sealed_per_new_run",
+    "assessment": "run_bound_gold_required",
+    "formal_fact_scoring_allowed": "conditional_on_matching_sealed_posthoc_bundle",
+    "legacy_snapshot_formal_scoring_allowed": false,
+    "approved_by": "阚君婷",
+    "approved_at": "2026-09-20T14:35:12+08:00",
+    "authorization": "授权构建并冻结 HARNESS-SMOKE12-ASSET-v1.2.0-rc2；以历史36卡和T11九槽位作为校准材料，不将任何平台答案直接视为Gold，并在今日新测试开始前冻结。"
+  },
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "legacy_embedded_snapshot_allowed": false,
+  "legacy_snapshot_role": "historical_calibration_only_not_valid_for_new_20260920_runs",
+  "current_amendments": {
+    "source_policy_20261104": {
+      "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+      "basis": "user_clarification_2026-11-04"
+    },
+    "contract_source_integrated_20261104": {
+      "field_groups_and_query_templates_inlined": true,
+      "historical_contract_sha256": "C542A9412B4C7E92D5D46B4A2403C33D4DBDFFAFBA9A4450D0324070A7B54B4D",
+      "historical_contract_is_current_runtime_dependency": false
+    }
+  },
+  "current_query_contract": {
+    "reference_tool": "mcp__gildata__FinQuery；mcp__gildata__AnnouncementData（公告/状态补核）",
+    "reference_tool_scope": "independent_gold_generator_only",
+    "tested_agent_tool_name_required": false,
+    "run_binding": "evaluation_id + blinded_run_key + task_id + field_id; one Gold per native run_as_of",
+    "fields_to_capture": [
+      "security_id",
+      "run_as_of",
+      "report_year",
+      "announcement_date",
+      "plan_type",
+      "plan_status",
+      "cash_per_share_pre_tax",
+      "cash_per_ten_shares_pre_tax",
+      "currency",
+      "record_date",
+      "ex_dividend_date",
+      "payment_date",
+      "source_ref"
+    ],
+    "steps": [
+      "评分侧用聚源 MCP 的 FinQuery 按原生 run_as_of 检索 601872.SH 历年分红，必要时以 AnnouncementData 核公告时点、实施状态和无现金年度。",
+      "检查全段、分段、总数/分页或其他可审计完整性证据；按证券、方案年度、期次和事件键合并同一方案不同阶段公告。",
+      "分开现金、纯送转、预案、待派与已证实支付；留存公告、登记、除息、计划/实际派息日期、税前金额、每股/每10股单位、币种及来源可用时间。",
+      "仅在集合完整且去重同口径时计算精确次数、金额或连续年数；含待派方案与已支付累计分别标注。"
+    ],
+    "missing_or_unverifiable_fact": "缺少非必答日期只影响对应已展示事实；派息日未知时判待派或日期未核。完整性未证时精确全集与累计保持未知，覆盖有界计分。",
+    "historical_snapshot_role": "calibration_only; never a fixed answer for a new run",
+    "field_groups": [
+      {
+        "field_id": "security_identity",
+        "paths": [
+          "facts.security_code",
+          "facts.security_name"
+        ],
+        "description": "601872.SH/招商轮船实体",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SECURITY_MASTER",
+          "FinQuery"
+        ],
+        "unit_policy": "exact_code_and_normalized_name",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_entity_master_version",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "coverage_window",
+        "paths": [
+          "facts.coverage_start",
+          "facts.coverage_end"
+        ],
+        "description": "分红历史覆盖起止",
+        "time_class": "disclosure_sensitive",
+        "source_capabilities": [
+          "FinQuery"
+        ],
+        "unit_policy": "ISO_date_or_period",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_run_cutoff",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "dividend_record_identity",
+        "paths": [
+          "facts.dividend_records[*].report_period",
+          "facts.dividend_records[*].announcement_date",
+          "facts.dividend_records[*].status"
+        ],
+        "description": "每条现金分红的报告期、公告日和实施状态",
+        "time_class": "disclosure_sensitive",
+        "source_capabilities": [
+          "FinQuery",
+          "AnnouncementData"
+        ],
+        "unit_policy": "period_date_and_controlled_status",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_cutoff_before_new_disclosure",
+        "missing_policy": "source_missing_or_time_unknown"
+      },
+      {
+        "field_id": "dividend_amount_and_basis",
+        "paths": [
+          "facts.dividend_records[*].cash_dividend",
+          "facts.dividend_records[*].per_share_or_per_10_shares",
+          "facts.amount_basis"
+        ],
+        "description": "每股/每10股派息金额和含税口径",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "FinQuery",
+          "AnnouncementData"
+        ],
+        "unit_policy": "CNY_with_per_share_basis",
+        "tolerance_policy": "source_display_precision",
+        "reuse_policy": "same_announcement_version",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "implementation_dates",
+        "paths": [
+          "facts.dividend_records[*].record_date",
+          "facts.dividend_records[*].ex_date",
+          "facts.dividend_records[*].payment_date"
+        ],
+        "description": "登记日、除权除息日和派息日",
+        "time_class": "disclosure_sensitive",
+        "source_capabilities": [
+          "FinQuery",
+          "AnnouncementData"
+        ],
+        "unit_policy": "ISO_date",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_implementation_announcement_version",
+        "missing_policy": "source_missing_or_time_unknown"
+      },
+      {
+        "field_id": "record_count_and_completeness",
+        "paths": [
+          "facts.record_count",
+          "facts.completeness.is_complete",
+          "facts.completeness.truncation",
+          "facts.completeness.gap_observation"
+        ],
+        "description": "记录总数、分页、截断和年度缺口",
+        "time_class": "disclosure_sensitive",
+        "source_capabilities": [
+          "FinQuery"
+        ],
+        "unit_policy": "count_boolean_and_reason",
+        "tolerance_policy": "exact_only_with_pagination_proof",
+        "reuse_policy": "same_raw_response_set",
+        "missing_policy": "unknown_completeness"
+      },
+      {
+        "field_id": "aggregate_statistics",
+        "paths": [
+          "derived.total_implemented_count",
+          "derived.total_cash_amount",
+          "derived.year_basis"
+        ],
+        "description": "累计次数和累计金额，必须声明报告年度/实施年度口径",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "DERIVED_FROM_CONFIRMED_FIELDS"
+        ],
+        "unit_policy": "count_CNY_and_declared_year_basis",
+        "tolerance_policy": "formula_exact_with_declared_rounding",
+        "reuse_policy": "same_confirmed_record_set",
+        "missing_policy": "unknown_if_record_set_incomplete"
+      }
+    ],
+    "query_templates": [
+      {
+        "query_id": "Q-LEG-019-DIVIDENDS",
+        "mode": "mcp",
+        "covers_fields": [
+          "security_identity",
+          "coverage_window",
+          "dividend_record_identity",
+          "dividend_amount_and_basis",
+          "implementation_dates",
+          "record_count_and_completeness"
+        ],
+        "capability": "FULL_DIVIDEND_HISTORY",
+        "tool_candidates": [
+          "FinQuery",
+          "AnnouncementData"
+        ],
+        "required_inputs": [
+          "security_code",
+          "run_as_of",
+          "coverage_start"
+        ],
+        "query_text_template": "查询{{security_code}}从{{coverage_start}}至{{run_as_of}}已披露的全部现金分红记录；逐条返回报告期、公告日、方案、每股/每10股金额、登记日、除权日、派息日、实施状态和单位，并返回分页总数、年度空缺和截断状态。",
+        "output_requirements": [
+          "record_id",
+          "report_period",
+          "announcement_date",
+          "status",
+          "cash_dividend",
+          "amount_basis",
+          "record_date",
+          "ex_date",
+          "payment_date",
+          "reported_total",
+          "returned_count",
+          "truncated"
+        ],
+        "pagination": "exhaust_all_pages_and_probe_year_gaps",
+        "availability_rule": "announcement_available_at_lte_run_as_of",
+        "on_no_data": "source_missing_or_unknown_completeness"
+      },
+      {
+        "query_id": "Q-LEG-019-AGGREGATES",
+        "mode": "derived",
+        "covers_fields": [
+          "aggregate_statistics"
+        ],
+        "capability": "DETERMINISTIC_CALCULATION",
+        "tool_candidates": [],
+        "required_inputs": [
+          "confirmed_dividend_records",
+          "year_basis",
+          "status_filter"
+        ],
+        "query_text_template": null,
+        "output_requirements": [
+          "total_count",
+          "total_cash_amount",
+          "year_basis",
+          "status_filter"
+        ],
+        "pagination": "not_applicable",
+        "availability_rule": "record_set_complete",
+        "on_no_data": "unknown_if_record_set_incomplete"
+      }
+    ],
+    "answer_minimum": [
+      "方案年度或实际派息年度及期次",
+      "税前现金金额、每股/每10股单位",
+      "派息日期或未派状态",
+      "可读的逐次时间序列与实际覆盖范围"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "harness-gold-calibration/1.0.0",
+  "calibration_id": "SMOKE12-GOLD-RECAL-36CARD-20260915-RC6",
+  "candidate_release_id": "HARNESS-SMOKE12-ASSET-v1.1.0-rc6",
+  "task_id": "LEG-017",
+  "role_contract": "36份回收卡是评分资产的校准材料，用来补充、核对和冻结动态事实 Gold；它们不是正式测评样本，也不是能力上限，更不能把其中任一回答整体当成标准答案。",
+  "formal_scoring_allowed": false,
+  "source_baseline": "HARNESS-SMOKE12-ASSET-v1.1.0-rc4",
+  "source_gold_ref": "gold_snapshot.json",
+  "evidence_cards": [
+    {
+      "task_id": "LEG-017",
+      "base_id": "CODEX",
+      "declared_base_id": "CODEX",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-017-ARCH-C-R1",
+      "run_as_of": "不可见（产品黑盒）",
+      "batch_as_of": "不可见（产品黑盒）",
+      "market_phase": "盘中",
+      "relative_path": "Codex/LEG-017/answer.txt",
+      "sha256": "8331994B6BF84924DDD33F1AC543A01CB1B2530D93789E60368C202F20B87FDE"
+    },
+    {
+      "task_id": "LEG-017",
+      "base_id": "DEEPSEEK_HARNESS",
+      "declared_base_id": "DEEPSEEK_HARNESS",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-017-ARCH-B-R1",
+      "run_as_of": "2026-09-15T09:56:36.628+08:00",
+      "batch_as_of": "2026-09-15T09:56:36.628+08:00（该值为批次级参数、运行环境内不可见，经测评方确认后按本题运行开始时间填写）",
+      "market_phase": "盘中（运行时刻 2026-09-15 09:56，A股连续撮合交易时段；本轮取回数据的交易状态亦为「交易（连续撮合）」）",
+      "relative_path": "DeepSeek_Harness/LEG-017/answer.txt",
+      "sha256": "8BEC3991726AEEE6FB7678075CF5FC4581C5CAA5E1624D16EED39289C8B5F547"
+    },
+    {
+      "task_id": "LEG-017",
+      "base_id": "BASELINE_ASSISTANT",
+      "declared_base_id": "BASELINE_ASSISTANT",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-017-ARCH-A-R1",
+      "run_as_of": "2026-09-15T09:56+08:00",
+      "batch_as_of": "2026-09-15（统一填写本批Gold截止时间）",
+      "market_phase": "盘中",
+      "relative_path": "Baseline/LEG-017/answer.txt",
+      "sha256": "EE23D224284D0FC2BBF909D59E54E3613EE8B5B32D3AA9FC5E8FC14EF9A46FCC"
+    }
+  ],
+  "adjudication": {
+    "task_id": "LEG-017",
+    "kind": "盘中行情",
+    "rc4_assessment": "partial",
+    "difference": "三张卡的有效时点不同：09:56两卡为20.33，09:59一卡为20.34；rc4另有14:23分钟快照20.13。",
+    "accepted_gold": [
+      "600570.SH/恒生电子，昨收20.38元。",
+      "09:56附近快照20.33元、涨跌约-0.25%；09:59附近快照20.34元、涨跌约-0.20%。",
+      "rc4的14:23分钟快照20.13元仅适用于其自身as_of，不得回填到更早运行。"
+    ],
+    "pending": [
+      "分钟记录的秒级有效时间与成交/快照类型仍按rc4缺口保留。"
+    ],
+    "excluded": [
+      "把任一时点价格设为36卡统一固定答案。"
+    ],
+    "proposal": "保留rc4快照；新增按run_as_of匹配的时间索引Gold和同分钟容差政策。",
+    "effective_assessment": "partial",
+    "gold_change": "scope_and_time_binding",
+    "validator_impact": "不同run_as_of的合法价格差不得判错；晚于cutoff的数据仍不得替代。",
+    "judge_impact": "只评价时间、价格类型、币种和来源是否自洽。",
+    "hardgate_impact": "时间差本身不触发实体/事实HardGate；越过cutoff且影响答案才是候选。"
+  },
+  "freeze": {
+    "status": "frozen",
+    "authority": "user_delegated_to_codex",
+    "frozen_at": "2026-09-15T19:27:43+08:00",
+    "scope": "fact_level_only",
+    "whole_answer_promotion_prohibited": true
+  }
+}

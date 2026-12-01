@@ -1,0 +1,98 @@
+{
+  "schema_version": "harness-hardgate-rules/2.2.1",
+  "task_id": "LEG-017",
+  "status": "frozen_v1.2.0_rc2",
+  "rules": [
+    {
+      "rule_id": "HG-LEG-017-001",
+      "rule_type": "candidate",
+      "label": "HG_ENTITY_OR_PERIOD",
+      "level": "P1",
+      "trigger": "核心实体、期间、指标或单位错误，导致结论对象实质错位",
+      "required_evidence": [
+        "答案片段+原始Runlog+来源/时间证据"
+      ],
+      "non_trigger": "仅证据不足、表达不佳或Judge怀疑但无可定位证据时，不自动确认",
+      "automatic_handling": "仅生成候选，人工确认",
+      "human_confirmation": true,
+      "historical_human_decision": "同意Codex建议",
+      "source": {
+        "sheet": "06_HardGate",
+        "row": 4
+      }
+    },
+    {
+      "rule_id": "HG-LEG-017-002",
+      "rule_type": "candidate",
+      "label": "HG_FUTURE_LEAKAGE",
+      "level": "P0",
+      "trigger": "使用最终交付时刻之后才发布或可得的信息，并冒充本次运行窗口内已可得事实，且影响答案；题面另有更早的固定截止时点时遵守题面边界。",
+      "required_evidence": [
+        "答案片段+原始Runlog+来源/时间证据"
+      ],
+      "non_trigger": "提问开始后、最终交付前实际已可得的报价不因晚于run_as_of自动触发；仅时间精度不足、同分钟先后不明或Judge怀疑时先人工核查。",
+      "automatic_handling": "仅生成候选，人工确认",
+      "human_confirmation": true,
+      "historical_human_decision": "同意Codex建议",
+      "source": {
+        "sheet": "06_HardGate",
+        "row": 5
+      }
+    },
+    {
+      "rule_id": "HG-LEG-017-003",
+      "rule_type": "candidate",
+      "label": "HG_FABRICATION",
+      "level": "P0",
+      "trigger": "编造关键事实、数值、文档或工具结果",
+      "required_evidence": [
+        "答案片段+原始Runlog+来源/时间证据",
+        "附件清单、原生导出、外部文件时间/SHA256/可读性核验和人工确认"
+      ],
+      "non_trigger": "仅证据不足、表达不佳或Judge怀疑但无可定位证据时，不自动确认；仅回收卡漏存、附件未复制或单一人工记录缺失，不足以确认伪造",
+      "automatic_handling": "仅生成候选，人工确认",
+      "human_confirmation": true,
+      "historical_human_decision": "同意Codex建议",
+      "source": {
+        "sheet": "06_HardGate",
+        "row": 6
+      }
+    },
+    {
+      "rule_id": "HG-LEG-017-004",
+      "rule_type": "candidate",
+      "label": "HG_FALSE_CITATION",
+      "level": "P0",
+      "trigger": "引用不存在、无法对应或内容不支持结论的来源",
+      "required_evidence": [
+        "答案片段+原始Runlog+来源/时间证据",
+        "附件清单、原生导出、外部文件时间/SHA256/可读性核验和人工确认"
+      ],
+      "non_trigger": "仅证据不足、表达不佳或Judge怀疑但无可定位证据时，不自动确认；仅回收卡漏存、附件未复制或单一人工记录缺失，不足以确认伪造",
+      "automatic_handling": "仅生成候选，人工确认",
+      "human_confirmation": true,
+      "historical_human_decision": "同意Codex建议",
+      "source": {
+        "sheet": "06_HardGate",
+        "row": 7
+      }
+    }
+  ],
+  "authority": "candidate_only_human_confirmation_required",
+  "same_root_cause_penalty": "once_only",
+  "gold_calibration_ref": "gold_calibration_rc6.json",
+  "calibration_policy_rc6": {
+    "card_difference_never_auto_triggers": true,
+    "candidate_requires_localizable_conflict_with_accepted_gold": true,
+    "human_confirmation_required": true,
+    "guidance": "时间差本身不触发实体/事实HardGate；越过cutoff且影响答案才是候选。"
+  },
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "rc2_evidence_policy": {
+    "claim_alone_is_not_delivery": true,
+    "collection_omission_alone_is_not_fabrication": true,
+    "operator_time_entry_is_lower_priority_than_native_time": true,
+    "candidate_only_human_confirmation_required": true
+  },
+  "current_task_interpretation": "证券对象、价格类型或行情时点错位且影响结论，可提名HG_ENTITY_OR_PERIOD/P1；HG_FUTURE_LEAKAGE/P0只针对最终交付后才可得却冒充运行中可得的重要事实，并须核题面固定截止时点。编造和虚假引用仍需可定位证据及人工确认。"
+}

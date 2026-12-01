@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invest-agent-eval"
+version = "0.1.0"
+description = "Invest-Agent-Eval: Reliable Evaluation of AI Agents for Investment Research."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "invest-agent-eval contributors" }]
+keywords = [
+    "benchmark",
+    "evaluation",
+    "agent",
+    "llm",
+    "harness",
+    "rubric",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+office = [
+    "python-docx>=1.1",
+    "python-pptx>=0.6",
+    "pypdf>=4.0",
+]
+yaml = ["PyYAML>=6.0"]
+zstd = ["zstandard>=0.22"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+invest-agent-eval = "eval_suite.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eval_suite*", "runners*"]
+
+[tool.setuptools]
+zip-safe = false

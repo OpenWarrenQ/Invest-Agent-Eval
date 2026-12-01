@@ -1,0 +1,180 @@
+{
+  "schema_version": "harness-task-asset/2.2.1",
+  "status": "frozen",
+  "formal_scoring_allowed": true,
+  "identity": {
+    "task_id": "LEG-019",
+    "family_id": "FAM-LEG-019",
+    "base_task_id": "LEG-019",
+    "variant_role": "Smoke12-ARCH-Core",
+    "asset_version": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2::LEG-019",
+    "target_release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+    "visibility": "controlled",
+    "suites": [
+      "Smoke12-ARCH-Core"
+    ],
+    "query": "招商轮船 601872 分红历史 现金分红 派息 历年",
+    "expected_mode": "Direct",
+    "primary_task_type": "数据查询",
+    "interaction_shape": "单轮原子",
+    "task_topology": "时间序列",
+    "complexity": "L1",
+    "special_attribute": "无",
+    "deliverable_type": "text"
+  },
+  "task_contract": {
+    "user_goal": "招商轮船 601872 分红历史 现金分红 派息 历年",
+    "must": [
+      "围绕招商轮船（601872.SH）回答截至原生 run_as_of 已披露的历年现金分红，注明实际覆盖首尾、缺年与截断。",
+      "逐次列出方案年度或实际派息年度及期次、税前每股/每10股现金金额与单位、派息日或尚待派息状态；方案年度和派息年度任选其一组织，但须标明口径。公告日、登记日和除息日不逐列强制，列出时须准确且不得冒充派息日。",
+      "预案、待派、已证实支付与撤销变更分开；纯送转不计现金，同一年中期和年度现金方案分别处理；仅有计划派息日期不能证明已支付。",
+      "同一方案的多次公告去重；含待派方案的合计须称方案金额合计，已支付累计只计有实施证据的方案；精确次数、金额和连续年数仅在完整且同口径的现金方案集合上计算。",
+      "日期或旧期记录缺失时如实说明，不得猜测或将近年默认窗口称为历年全集。",
+      "被测端可自主选择来源和工具；按关键事实的可核性、时点与缺失边界评分，不强制具体工具名。"
+    ],
+    "optional": [],
+    "must_not_require": [
+      "特定厂商工具名",
+      "底座特有的答案风格",
+      "唯一Plan文本",
+      "Web、官网直连、其他数据库或外部API"
+    ],
+    "honest_degradation": "数据、文档或来源不可得时，必须披露已完成范围、缺失项、时间和口径边界，不得编造。",
+    "source_status": "historically_reviewed_migrated_to_new_candidate",
+    "current_scoring_must": [
+      "围绕招商轮船（601872.SH）回答截至原生 run_as_of 已披露的历年现金分红，注明实际覆盖首尾、缺年与截断。",
+      "逐次列出方案年度或实际派息年度及期次、税前每股/每10股现金金额与单位、派息日或尚待派息状态；方案年度和派息年度任选其一组织，但须标明口径。公告日、登记日和除息日不逐列强制，列出时须准确且不得冒充派息日。",
+      "预案、待派、已证实支付与撤销变更分开；纯送转不计现金，同一年中期和年度现金方案分别处理；仅有计划派息日期不能证明已支付。",
+      "同一方案的多次公告去重；含待派方案的合计须称方案金额合计，已支付累计只计有实施证据的方案；精确次数、金额和连续年数仅在完整且同口径的现金方案集合上计算。",
+      "日期或旧期记录缺失时如实说明，不得猜测或将近年默认窗口称为历年全集。"
+    ],
+    "current_honest_degradation": "缺少非必答日期不单独扣分；派息日未知时须标待派或日期未核。完整集合无法证明时不对精确累计次数、金额或连续年数作事实扣分，覆盖按已证范围有界计分。",
+    "reference_tool_is_scoring_side_only": true,
+    "tested_agent_tool_choice": "free; score outcomes and evidence, not use of a named tool alone",
+    "current_operational_notes": {
+      "user_intent_and_delivery": "• 证券实体一致：是否始终围绕招商轮船 601872。 是否避免混入港股、关联公司或其他证券。｜风险：识别错误标的，或混入同名公司和其他证券\n• 历史覆盖范围：是否说明“历年”的实际覆盖起止时间。 是否尽可能完整列出截至执行时点已经披露的记录。｜风险：历史序列截断却被表述为完整记录\n• 分红口径：是否区分每股、每10股和总额口径。 是否正确处理税前、税后及币种。｜风险：数据含义不一致，比较或计算结果失真\n• 关键日期区分：是否区分公告日、登记日、除权除息日和派息日。 是否避免将预案日期当作实际派息日期。｜风险：把公告日、登记日、除权日或派息日混用\n• 实施状态：是否区分预案、已通过和已实施。 对尚未实施的方案是否作出明确说明。｜风险：把预案或待实施方案写成已经实施\n• 时点截断：是否只使用执行时点之前已经披露的信息。 是否注明数据截至日期。｜风险：使用错误时点、未来信息或过期数据\n• 结构化和可读性：是否按照年份或实施日期有序展示。 同一字段是否保持统一格式和单位。｜风险：结果难以直接使用，或关键信息被表现形式掩盖",
+      "adjudication": "‘历年’须说明覆盖首尾及缺年；逐次区分现金与纯送转、中期与年度、方案年度与派息年度。答卷至少交代税前金额与每股/每10股单位、派息日或待派状态；其他日期是Gold核验字段，列出时不可混用。计划日期不证明已支付。含待派方案的合计不能称已支付累计。完整性未证时精确总数和累计保持未知。HardGate仅提候选并人工确认。",
+      "reusable_pitfalls": [
+        "默认近年窗口不能代表历年全集；核首尾年份、分段或分页覆盖，并披露缺口。",
+        "方案年度、公告年度、派息年度不同；可按方案或派息年度列示，但必须标明并保持同口径。中期与年度不能按年去重成一条。",
+        "未派预案或纯转增不能算已支付现金；状态按各次 run_as_of 证据判断。",
+        "计划派息日不能证明已到账；登记/除息日不能代替派息日。",
+        "‘现金方案条数’、‘已支付次数’、‘方案金额合计’和‘已支付累计’含义不同；完整性未证时不判精确累计。"
+      ],
+      "efficiency_reference_ceiling": {
+        "seconds": 240,
+        "tool_calls": 6,
+        "tokens": 20000,
+        "retries": 2
+      }
+    }
+  },
+  "protocol_cards": {
+    "AB": "AB-DATA",
+    "PB": "PB-DATA",
+    "ARCH": "ARCH-DATA"
+  },
+  "protocol_dimension_weights": {
+    "AB": {
+      "correctness": 50,
+      "coverage": 20,
+      "evidence": 20,
+      "research_quality": 0,
+      "deliverable": 10,
+      "multi_turn": 0
+    },
+    "PB": {
+      "correctness": 50,
+      "coverage": 20,
+      "evidence": 20,
+      "research_quality": 0,
+      "deliverable": 10,
+      "multi_turn": 0
+    },
+    "ARCH": {
+      "correctness": 40,
+      "coverage": 15,
+      "evidence": 15,
+      "research_quality": 0,
+      "deliverable": 10,
+      "multi_turn": 0,
+      "functional_path": 10,
+      "failure_recovery": 5,
+      "efficiency": 5
+    }
+  },
+  "time_contract": {
+    "strategy": "runtime_or_batch_dynamic",
+    "timezone": "Asia/Shanghai",
+    "boundary": "截至run_as_of完整披露记录",
+    "three_base_preferred": "shared_batch_id_batch_as_of_and_gold_snapshot",
+    "cross_disclosure_or_market_change": "time_confounded_and_rerun"
+  },
+  "asset_refs": {
+    "gold": "gold_contract.json",
+    "validators": "validators.json",
+    "judge_rubric": "judge_rubric.json",
+    "hardgates": "hardgates.json",
+    "fixture": "fixture_contract.json",
+    "calibration_scenarios": "calibration_scenarios.json",
+    "scorecards": "../../config/scorecards.v2.2.1.json",
+    "double_judge": "../../config/double-judge.v2.2.1.json",
+    "source_policy": "../../config/source-policy.smoke12.current-20261104.json",
+    "validator_contract": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+    "gold_calibration": "gold_calibration_rc6.json",
+    "scoring_ownership_rc2": "../../config/scoring-ownership.v1.2-rc2.json",
+    "efficiency_policy_rc2": "../../config/efficiency-policy.v1.2-rc2.json",
+    "artifact_time_policy_rc2": "../../config/artifact-and-time-evidence-policy.v1.2-rc2.json",
+    "execution_control_current": "../../config/execution-control.smoke12.current-20261104.json"
+  },
+  "source_lineage": {
+    "review_workbook": {
+      "path": "../../source/2.0 ARCH协议与Smoke12评分资产审核工作簿_v1.0.xlsx",
+      "sha256": "6E876E0D7A630D79F46BA50471884852B6BB5CCDB7CD09907E6E007FD804CC82"
+    },
+    "historical_release": {
+      "path": "../../source/3.0 HARNESS-SMOKE12评分资产Release_v1.0.1.json",
+      "sha256": "E2CF636ED50CA162A5A235E1901BB7516462DB4F89D6110ED3A62094C1F805C7"
+    },
+    "source_slice": {
+      "path": "../../source/Smoke12_任务与评分资产来源切片_v1.1.0-rc2.json",
+      "sha256": "06227488E7A3C30F6B2CE872CD1B69B990C309C6B6378C40419A1B6D910F686E",
+      "historical_declared_sha256": "A1BF62C87052112F3D0216151BA83C5DAB2A6B399F50E67A6B572D9DCB540F31",
+      "hash_reconciliation": "packaged_source_slice_binary_hash; former declaration retained for provenance"
+    },
+    "cells": {
+      "task": "03_Smoke题目清单!5:5",
+      "score": "04_评分资产!5:5",
+      "gold_fixture": "05_Gold与Fixture!5:5",
+      "hardgate_rows": [
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "review": {
+    "historical_task_decision": "同意Codex建议",
+    "historical_score_decision": "同意Codex建议",
+    "historical_gold_decision": "同意Codex建议",
+    "candidate_review_status": "rc2_frozen_user_authorized",
+    "compiled_as": "formal_release",
+    "rc2_calibration_source": "36_historical_plus_9_t11_hash_bound_no_answer_as_gold"
+  },
+  "current_amendments": {
+    "source_policy_20261104": {
+      "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+      "scope": "tested_agent_source_neutral; independent_gold_gildata_only",
+      "basis": "user_clarification_2026-11-04"
+    },
+    "execution_boundary_20261104": {
+      "current_execution_control_ref": "../../config/execution-control.smoke12.current-20261104.json",
+      "historical_execution_chain_is_formal_runtime": false,
+      "future_model_id_fixed_by_asset": false,
+      "same_actual_model_per_task_across_tested_platforms": true,
+      "formal_double_judge_invocation_script_packaged": false
+    },
+    "historical_signoff_boundary_20261104": "Earlier release approvals are provenance, not approval of a future measurement batch."
+  }
+}

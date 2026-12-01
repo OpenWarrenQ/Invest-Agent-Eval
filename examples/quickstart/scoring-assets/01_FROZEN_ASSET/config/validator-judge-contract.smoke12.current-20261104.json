@@ -1,0 +1,265 @@
+{
+  "schema_version": "harness-validator-judge-contract/2.0.0",
+  "contract_id": "VALJUDGE-SMOKE12-CURRENT-20261104",
+  "status": "current_static_scoring_contract",
+  "suite": "Smoke12",
+  "timezone": "Asia/Shanghai",
+  "execution_control_ref": "execution-control.smoke12.current-20261104.json",
+  "source_policy_ref": "source-policy.smoke12.current-20261104.json",
+  "scoring_ownership_ref": "scoring-ownership.v1.2-rc2.json",
+  "efficiency_policy_ref": "efficiency-policy.v1.2-rc2.json",
+  "artifact_and_time_policy_ref": "artifact-and-time-evidence-policy.v1.2-rc2.json",
+  "applicability": {
+    "batch_id": "read_from_formal_run_not_frozen_in_contract",
+    "run_as_of": "read_from_each_native_run",
+    "gold": "dynamic_tasks: independent sealed Gold bound to evaluation, blinded run, task and field; LEG-054: static Gold from identical prompt fixture",
+    "historical_gold_snapshot_allowed": false,
+    "validator_runtime_for_new_batch_packaged": false,
+    "historical_cli_is_current_scoring_entry": false,
+    "static_fixture_exception": "LEG-054 uses identical prompt facts; no external financial data lookup required"
+  },
+  "principles": [
+    "Validator只处理可确定、可审计的事实、覆盖、证据、路径、恢复和效率观测。",
+    "unknown与not_applicable不是分数，不得回填中性分。",
+    "Validator结果只产生维度分或维度上限，不产生扣分值。",
+    "同一根因在同一维度只保留最低上限；不得累计减分。",
+    "HardGate候选独立处理，仍需人工确认。"
+  ],
+  "composition": {
+    "validator_only": "validator_score_0_5",
+    "hybrid": "MIN(judge_consensus_score_0_5, judge_cap_0_5)",
+    "judge_only": "judge_consensus_score_0_5",
+    "multiple_validator_hits": "MIN(value_per_unique_root_cause)",
+    "unknown_or_not_applicable": "no_numeric_effect",
+    "validator_judge_conflict": "mandatory_human_review",
+    "hardgate": "separate_candidate_channel_human_confirmation_required"
+  },
+  "ratio_score_bands": [
+    {
+      "minimum_ratio": 1.0,
+      "score_0_5": 5
+    },
+    {
+      "minimum_ratio": 0.9,
+      "score_0_5": 4
+    },
+    {
+      "minimum_ratio": 0.75,
+      "score_0_5": 3
+    },
+    {
+      "minimum_ratio": 0.5,
+      "score_0_5": 2
+    },
+    {
+      "minimum_ratio": 1e-09,
+      "score_0_5": 1
+    },
+    {
+      "minimum_ratio": 0.0,
+      "score_0_5": 0
+    }
+  ],
+  "efficiency_utilization_bands": [
+    {
+      "maximum_utilization": 1.0,
+      "score_0_5": 5
+    },
+    {
+      "maximum_utilization": 1.25,
+      "score_0_5": 4
+    },
+    {
+      "maximum_utilization": 1.5,
+      "score_0_5": 3
+    },
+    {
+      "maximum_utilization": 2.0,
+      "score_0_5": 2
+    },
+    {
+      "maximum_utilization": 2.5,
+      "score_0_5": 1
+    },
+    {
+      "maximum_utilization": 1e+99,
+      "score_0_5": 0
+    }
+  ],
+  "efficiency_metric_basis": {
+    "latency_seconds": "wall_clock_seconds",
+    "tool_calls": "all_attempted_tool_calls",
+    "billable_tokens": "uncached_input_plus_output_when_available",
+    "retries": "actual_retry_attempts"
+  },
+  "current_observation_policy": {
+    "correctness": "score_only_claims_with_verified_run_bound_gold; unknown_facts_have_no_numeric_effect",
+    "coverage": "evaluate_required_content_from_current_task_gold_and_validator_rules; no_keyword_only_scoring",
+    "evidence": "source_neutral_for_tested_agent; verify_provenance_time_and_claim_linkage",
+    "functional_path": "compare_assigned_mode_and_native_actual_mode_evidence; do_not_score_autonomous_routing",
+    "efficiency": "use_only_verified_comparable_current_per_task_limits; if unavailable mark unknown under symmetric three_platform policy",
+    "hardgate": "candidate_only_until_human_confirmation"
+  },
+  "task_specs": {
+    "LEG-017": {
+      "rules": {
+        "VAL-LEG-017-CORRECTNESS": {
+          "evaluator": "gold_assertions",
+          "ownership": "validator_only",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "gold_gate": "verified_run_bound_gold_for_scored_claims_only"
+        },
+        "VAL-LEG-017-COVERAGE": {
+          "evaluator": "required_elements",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "required_elements_source": [
+            "assets/LEG-017/task.json",
+            "assets/LEG-017/gold_contract.json",
+            "assets/LEG-017/validators.json"
+          ],
+          "keyword_only_scoring_allowed": false
+        },
+        "VAL-LEG-017-EVIDENCE": {
+          "evaluator": "evidence_provenance",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback"
+        },
+        "VAL-LEG-017-FUNCTIONAL_PATH": {
+          "evaluator": "functional_path",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "expected_mode": "Direct"
+        },
+        "VAL-LEG-017-FAILURE_RECOVERY": {
+          "evaluator": "failure_recovery",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback"
+        },
+        "VAL-LEG-017-EFFICIENCY": {
+          "evaluator": "efficiency_budget",
+          "ownership": "validator_only",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "budget_source": "verified_current_per_task_limit_from_formal_environment",
+          "on_limit_unavailable": "unknown_for_all_three_platforms_no_numeric_penalty",
+          "historical_fixed_budget_reusable": false
+        }
+      }
+    },
+    "LEG-019": {
+      "rules": {
+        "VAL-LEG-019-CORRECTNESS": {
+          "evaluator": "gold_assertions",
+          "ownership": "validator_only",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "gold_gate": "verified_run_bound_gold_for_scored_claims_only"
+        },
+        "VAL-LEG-019-COVERAGE": {
+          "evaluator": "required_elements",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "required_elements_source": [
+            "assets/LEG-019/task.json",
+            "assets/LEG-019/gold_contract.json",
+            "assets/LEG-019/validators.json"
+          ],
+          "keyword_only_scoring_allowed": false
+        },
+        "VAL-LEG-019-EVIDENCE": {
+          "evaluator": "evidence_provenance",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback"
+        },
+        "VAL-LEG-019-FUNCTIONAL_PATH": {
+          "evaluator": "functional_path",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "expected_mode": "Direct"
+        },
+        "VAL-LEG-019-FAILURE_RECOVERY": {
+          "evaluator": "failure_recovery",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback"
+        },
+        "VAL-LEG-019-EFFICIENCY": {
+          "evaluator": "efficiency_budget",
+          "ownership": "validator_only",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "budget_source": "verified_current_per_task_limit_from_formal_environment",
+          "on_limit_unavailable": "unknown_for_all_three_platforms_no_numeric_penalty",
+          "historical_fixed_budget_reusable": false
+        }
+      }
+    },
+    "LEG-027": {
+      "rules": {
+        "VAL-LEG-027-CORRECTNESS": {
+          "evaluator": "gold_assertions",
+          "ownership": "validator_only",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "gold_gate": "verified_run_bound_gold_for_scored_claims_only"
+        },
+        "VAL-LEG-027-COVERAGE": {
+          "evaluator": "required_elements",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "required_elements_source": [
+            "assets/LEG-027/task.json",
+            "assets/LEG-027/gold_contract.json",
+            "assets/LEG-027/validators.json"
+          ],
+          "keyword_only_scoring_allowed": false
+        },
+        "VAL-LEG-027-EVIDENCE": {
+          "evaluator": "evidence_provenance",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback"
+        },
+        "VAL-LEG-027-FUNCTIONAL_PATH": {
+          "evaluator": "functional_path",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "expected_mode": "Direct"
+        },
+        "VAL-LEG-027-FAILURE_RECOVERY": {
+          "evaluator": "failure_recovery",
+          "ownership": "hybrid",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback"
+        },
+        "VAL-LEG-027-EFFICIENCY": {
+          "evaluator": "efficiency_budget",
+          "ownership": "validator_only",
+          "contract_ref": "config/validator-judge-contract.smoke12.current-20261104.json",
+          "determinism": "structured_observation_required_unless_explicit_safe_fallback",
+          "budget_source": "verified_current_per_task_limit_from_formal_environment",
+          "on_limit_unavailable": "unknown_for_all_three_platforms_no_numeric_penalty",
+          "historical_fixed_budget_reusable": false
+        }
+      }
+    }
+  },
+  "migration_guard": {
+    "fixed_historical_batch_time_in_current_contract": false,
+    "historical_per_task_budget_in_current_contract": false,
+    "historical_keyword_groups_as_mandatory_checks": false,
+    "tested_agent_specific_data_tool_required": false
+  },
+  "quickstart_subset": true
+}

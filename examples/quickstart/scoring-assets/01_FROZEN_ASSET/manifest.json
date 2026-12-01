@@ -1,0 +1,10 @@
+{
+  "kind": "quickstart-subset",
+  "generated_on": "2026-12-01",
+  "tasks": [
+    "LEG-017",
+    "LEG-019",
+    "LEG-027"
+  ],
+  "note": "示例数据由完整评分资产包裁剪；只保留评测引擎实际读取的逐题文件。"
+}

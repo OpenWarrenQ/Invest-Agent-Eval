@@ -1,0 +1,43 @@
+{
+  "schema_version": "harness-source-policy/1.0.0",
+  "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+  "status": "user_authorized_amendment_2026-11-04",
+  "tested_agent_rule": "被测端自行选择信息来源与工具；不因未调用聚源MCP或某个参考工具而直接扣分。按题意核对事实、时点、证据、可复核性及实际路径；来源错误造成事实错误、缺失或不可追溯时按相应维度评分。",
+  "tested_agent_specific_tool_required": false,
+  "gold_generator_rule": "动态事实题：评分端按运行时点独立使用聚源MCP生成Gold，封存前不得读取被测答案、工具返回或平台身份。题面已完整给定事实的静态题（LEG-054）：由相同题面/Fixture直接生成精确Gold，无需调用聚源或其他外部来源。",
+  "gold_allowed_connector": "AGENT_BUILTIN_JUYUAN_MCP",
+  "gold_external_fallback_allowed": false,
+  "on_gold_unavailable": "动态事实题的聚源来源缺失时标记gold_insufficient，对应事实保持未知或阻断该事实计分；LEG-054若题面/Fixture缺失则阻断该题评分。不得用被测答案或外部网页补Gold。",
+  "on_gold_conflict": "保留聚源原始返回和冲突；按已冻结口径处理，规则不足时提交人工复核。",
+  "gold_logging_required": [
+    "mcp_server_id",
+    "tool_name",
+    "arguments",
+    "response_time",
+    "request_or_trace_id",
+    "response_schema_version",
+    "available_at",
+    "run_as_of",
+    "sha256"
+  ],
+  "run_binding_key": [
+    "evaluation_id",
+    "blinded_run_key",
+    "task_id",
+    "field_id"
+  ],
+  "legacy_snapshot_for_new_run_allowed": false,
+  "decision_source": "2026-11-04 user clarification: 按照人阅表；涉及到需要改动的点一并修改",
+  "decision_scope": "Smoke12 当前交付包；原 rc2 来源政策文件保留为历史版本",
+  "approved_by": "kanjt56885",
+  "static_prompt_exception": {
+    "task_id": "LEG-054",
+    "gold_source": "identical_prompt_embedded_fixture",
+    "independent_gold_mcp_call_required": false,
+    "external_fact_lookup_required": false,
+    "answer_must_preserve_prompt_facts": true
+  },
+  "gold_allowed_connector_scope": "dynamic_fact_tasks_only; LEG-054 uses identical prompt fixture",
+  "gold_logging_required_scope": "dynamic_fact_tasks_only; LEG-054 records prompt fixture identity and hash instead",
+  "supersedes_policy_id": "SRC-ONLY-AGENT-BUILTIN-JUYUAN-MCP-v1"
+}

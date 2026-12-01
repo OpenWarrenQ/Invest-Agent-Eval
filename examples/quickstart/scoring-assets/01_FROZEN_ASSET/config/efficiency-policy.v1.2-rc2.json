@@ -1,0 +1,25 @@
+{
+  "schema_version": "harness-efficiency-policy/1.2.0-rc2",
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "status": "frozen",
+  "weight": 5,
+  "comparable_latency_precedence": [
+    "native_processing",
+    "wall_clock_excluding_human_wait"
+  ],
+  "non_comparable": [
+    "wall_clock_including_unknown_human_wait",
+    "operator_estimate_without_event_log"
+  ],
+  "human_wait_must_be_separated": true,
+  "unknown_policy": {
+    "scope": "task_x_three_platforms",
+    "rule": "if any platform lacks comparable efficiency telemetry, efficiency is unknown and excluded for all three platforms for that task",
+    "raw_denominator": 100,
+    "effective_denominator": 95,
+    "normalized_score_formula": "raw_points / 95 * 100",
+    "coverage_ratio": 0.95,
+    "silent_rescaling_forbidden": true,
+    "report_raw_and_adjusted_scores": true
+  }
+}

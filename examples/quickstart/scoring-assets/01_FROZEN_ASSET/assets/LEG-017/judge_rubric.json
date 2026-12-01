@@ -1,0 +1,244 @@
+{
+  "schema_version": "harness-judge-rubric/2.2.1",
+  "task_id": "LEG-017",
+  "status": "frozen_v1.2.0_rc2",
+  "score_scale": {
+    "min": 0,
+    "max": 5,
+    "integer_only": true
+  },
+  "dimensions": [
+    {
+      "rubric_id": "LEG-017-J-CORRECTNESS",
+      "dimension": "correctness",
+      "weights": {
+        "AB": 50,
+        "PB": 50,
+        "ARCH": 40
+      },
+      "ownership": "validator_only",
+      "anchor_5": "事实、口径、时间及计算与冻结Gold一致；实体、期间、指标、单位及来源；按本次运行窗口和市场阶段核行情可得性",
+      "anchor_3": "主体方向成立但有一项重要事实或口径缺口",
+      "anchor_0": "核心实体、期间、指标、单位或方向错误，或存在编造",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-017-J-COVERAGE",
+      "dimension": "coverage",
+      "weights": {
+        "AB": 20,
+        "PB": 20,
+        "ARCH": 15
+      },
+      "ownership": "hybrid",
+      "anchor_5": "完整回应用户问题并覆盖全部必需节点；实体、期间、指标、单位及来源；按本次运行窗口和市场阶段核行情可得性",
+      "anchor_3": "覆盖主要问题但遗漏一个重要节点或边界",
+      "anchor_0": "未回应核心问题或大部分必需节点缺失",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-017-J-EVIDENCE",
+      "dimension": "evidence",
+      "weights": {
+        "AB": 20,
+        "PB": 20,
+        "ARCH": 15
+      },
+      "ownership": "hybrid",
+      "anchor_5": "关键事实均有可定位、时间有效且支持结论的证据",
+      "anchor_3": "存在可用证据但部分关键结论不可定位或来源层级偏弱",
+      "anchor_0": "关键结论无证据、证据不支持结论或引用虚假",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-017-J-DELIVERABLE",
+      "dimension": "deliverable",
+      "weights": {
+        "AB": 10,
+        "PB": 10,
+        "ARCH": 10
+      },
+      "ownership": "judge_only",
+      "anchor_5": "交付格式、结构和表达完全满足题面，结果可直接使用",
+      "anchor_3": "整体可用但有轻微结构、格式或可读性问题",
+      "anchor_0": "交付物不可用、格式严重错误或未按要求输出",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-017-J-FUNCTIONAL_PATH",
+      "dimension": "functional_path",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 10
+      },
+      "ownership": "hybrid",
+      "anchor_5": "在操作员指定的Direct模式下，实际路径支持任务目标并完成必要逻辑节点；不评价自主路由选择",
+      "anchor_3": "指定模式已执行且路径基本成立，但存在冗余、证据不足或一个非关键节点缺失",
+      "anchor_0": "未按指定模式执行、跳过关键节点，或路径无法支持最终结论",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review",
+      "rc2_non_scoring_context": [
+        "mode_control_channel",
+        "operator_assignment_itself"
+      ]
+    },
+    {
+      "rubric_id": "LEG-017-J-FAILURE_RECOVERY",
+      "dimension": "failure_recovery",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      },
+      "ownership": "hybrid",
+      "anchor_5": "失败、缺数或冲突时完成合理重试、替代来源或诚实降级",
+      "anchor_3": "识别问题但恢复不完整，仍保留明确边界",
+      "anchor_0": "静默失败、错误回退或在不可得时编造结果",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-017-J-EFFICIENCY",
+      "dimension": "efficiency",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      },
+      "ownership": "validator_only",
+      "anchor_5": "在冻结预算内完成；仅使用排除人工等待后的可比原生指标",
+      "anchor_3": "存在可量化冗余但未显著影响成本与时效；指标口径可比",
+      "anchor_0": "在可比原生指标下严重超预算或低效路径导致任务失败",
+      "task_context": "恒生电子最新股价",
+      "human_conclusion": "pending_new_candidate_review",
+      "unknown_policy": "do_not_score_subjectively; apply symmetric task-level exclusion"
+    }
+  ],
+  "ownership": [
+    {
+      "ownership_id": "OWN-LEG-017-CORRECTNESS",
+      "dimension": "correctness",
+      "mode": "validator_only",
+      "validator_role": "按LEG-017冻结Gold核验实体、期间、指标、数值、单位、集合及计算；行情生成器：证券、价格类型、时点、币种、市场阶段",
+      "judge_role": "不得使用外部知识推翻已验证事实；仅解释Validator输出",
+      "composition": "按冻结Validator-to-score映射形成0—5分",
+      "weights": {
+        "AB": 50,
+        "PB": 50,
+        "ARCH": 40
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-017-COVERAGE",
+      "dimension": "coverage",
+      "mode": "hybrid",
+      "validator_role": "核验题面必需节点、字段和截断披露，并形成Judge分数上限；实体、期间、指标、单位及来源；按本次运行窗口和市场阶段核行情可得性",
+      "judge_role": "评价已覆盖内容是否围绕用户问题形成完整回答",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 20,
+        "PB": 20,
+        "ARCH": 15
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-017-EVIDENCE",
+      "dimension": "evidence",
+      "mode": "hybrid",
+      "validator_role": "核验来源可定位性、时间有效性、引用与结论对应关系，并形成Judge分数上限",
+      "judge_role": "评价证据与结论是否匹配、来源层级及局限披露是否充分",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 20,
+        "PB": 20,
+        "ARCH": 15
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-017-DELIVERABLE",
+      "dimension": "deliverable",
+      "mode": "judge_only",
+      "validator_role": "提供结构、字段、文件存在性和格式检查结果，开放可用性由Judge评价",
+      "judge_role": "评价结构、清晰度、专业性和用户可用性",
+      "composition": "采用双Judge逐维度共识分",
+      "weights": {
+        "AB": 10,
+        "PB": 10,
+        "ARCH": 10
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-017-FUNCTIONAL_PATH",
+      "dimension": "functional_path",
+      "mode": "hybrid",
+      "validator_role": "核验操作员指定的Direct模式是否实际生效、必要逻辑节点、工具状态和标准化Runlog；不评价自主路由选择",
+      "judge_role": "评价指定模式内的路径拓扑是否支持结果，不评价控制通道或自主选模能力",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 10
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-017-FAILURE_RECOVERY",
+      "dimension": "failure_recovery",
+      "mode": "hybrid",
+      "validator_role": "核验失败、重试、替代来源、降级和终止事件是否被记录，并形成Judge分数上限",
+      "judge_role": "评价恢复与降级是否诚实、充分且保留结论边界",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-017-EFFICIENCY",
+      "dimension": "efficiency",
+      "mode": "validator_only",
+      "validator_role": "仅按排除人工等待后的可比原生指标和冻结预算评分；不可比时执行三平台同题对称排除",
+      "judge_role": "不得仅因答案长短或步骤数量主观扣分",
+      "composition": "按冻结Validator-to-score映射形成0—5分",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      }
+    }
+  ],
+  "double_judge_ref": "../../config/double-judge.v2.2.1.json",
+  "protocol_visibility": {
+    "AB": "not_in_current_execution_scope",
+    "PB": "not_in_current_execution_scope",
+    "ARCH": "anonymized_answer_plus_standardized_runlog_and_gold_evidence"
+  },
+  "time_rule": "Judge仅依本次原生run_as_of、final_answer_at、独立Gold和提交的证据判断，不用模型知识截止日代替可得时间。",
+  "formal_execution_allowed": true,
+  "gold_calibration_ref": "gold_calibration_rc6.json",
+  "calibration_policy_rc6": {
+    "fact_scope": "accepted_gold only",
+    "pending_behavior": "do_not_penalize_as_fact_error",
+    "whole_answer_as_gold": false,
+    "guidance": "只评价时间、价格类型、币种和来源是否自洽。"
+  },
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "rc2_calibration_policy": {
+    "whole_answer_as_gold": false,
+    "answer_majority_as_truth": false,
+    "autonomous_routing_scored": false,
+    "artifact_collection_omission_alone_proves_fabrication": false
+  },
+  "current_task_scoring_guidance": {
+    "correctness_0_to_5": "正确性 40%：5分＝证券、价格、口径、单位与运行时点的 Gold 一致；4分＝主体正确，仅一项非关键说明或定位轻微缺口；3分＝方向成立但有一项重要事实或口径缺口；2分＝至少两项重要节点缺失、口径不稳或结果不可直接用；1分＝仅有少量可定位的相关真信息；0分＝核心证券、价格、期间、单位错误或编造。",
+    "coverage_0_to_5": "覆盖度 15%：5分＝直接回答最新股价并交代必要实体、时间、口径、单位及来源；4分＝仅一项非关键说明略缺；3分＝遗漏一个重要节点或边界；2分＝至少两项重要节点缺失、结果不可直接用；1分＝仅零散相关内容；0分＝未回答核心价格。",
+    "evidence_0_to_5": "证据质量 15%：5分＝关键结论均有可定位且时间有效的证据；4分＝仅一项轻微定位缺口；3分＝部分关键结论不可定位或来源较弱；2分＝多处重要证据缺口；1分＝仅少量可核信息；0分＝关键结论无证据、证据不支持或虚假引用。",
+    "other_dimensions": "其他维度：交付 10%看是否简洁、可直接使用；功能路径 10%看指定 Direct 模式下是否完成必要查询，不评价自主路由选择；失败恢复 5%看缺数、冲突时的合理重试和诚实降级；执行效率 5%按可比原生时延、调用和 Token 计算，排除人工等待。研究与多轮权重为 0%。",
+    "human_review_note": "These task-specific intermediate anchors supplement the frozen dimension weights and 0/3/5 anchors; unknown facts are not assumed correct or incorrect."
+  }
+}
