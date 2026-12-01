@@ -1,0 +1,212 @@
+{
+  "schema_version": "harness-validator-rules/2.2.1",
+  "task_id": "LEG-027",
+  "status": "implemented_calibrated_frozen_rc2",
+  "rules": [
+    {
+      "check_id": "VAL-LEG-027-CORRECTNESS",
+      "dimension": "correctness",
+      "rule": "按本次运行绑定 Gold 核交易日、严格 0<PE(TTM)<20、ST/停牌/缺失剔除及已证实逐股结果；母池或分页完整性未知时不强判精确全量集合和数量",
+      "gold_refs": [
+        "gold_contract.json"
+      ],
+      "severity": "score_or_cap",
+      "protocols": [
+        "ARCH"
+      ],
+      "implementation_status": "implemented_tested_calibrated_frozen",
+      "evidence_output_required": true,
+      "implementation_ref": null,
+      "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+      "effect_type": "score",
+      "freeze": {
+        "status": "frozen",
+        "validator_version": "harness-smoke12-validator/1.0.0",
+        "tests": [
+          "pass",
+          "fail",
+          "boundary"
+        ]
+      },
+      "implementation_scope": "historical_calibration_only",
+      "implementation_status_scope": "historical_calibration",
+      "current_implementation_status": "external_run_bound_gold_validator_required"
+    },
+    {
+      "check_id": "VAL-LEG-027-COVERAGE",
+      "dimension": "coverage",
+      "rule": "核估值口径、严格上下限、剔除项、基准日期、母池范围、名单实际交付行数与截断说明；逐股PE及后台母池/分页计数有助复核，但不因未在完整名单逐项展示而自动判名单错误。结构要素只形成覆盖上限，事实与完整性由独立运行绑定Gold核。",
+      "gold_refs": [
+        "gold_contract.json"
+      ],
+      "severity": "score_or_cap",
+      "protocols": [
+        "ARCH"
+      ],
+      "implementation_status": "implemented_tested_calibrated_frozen",
+      "evidence_output_required": true,
+      "implementation_ref": null,
+      "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+      "effect_type": "cap",
+      "freeze": {
+        "status": "frozen",
+        "validator_version": "harness-smoke12-validator/1.0.0",
+        "tests": [
+          "pass",
+          "fail",
+          "boundary"
+        ]
+      },
+      "implementation_scope": "historical_calibration_only",
+      "implementation_status_scope": "historical_calibration",
+      "current_implementation_status": "external_run_bound_gold_validator_required"
+    },
+    {
+      "check_id": "VAL-LEG-027-EVIDENCE",
+      "dimension": "evidence",
+      "rule": "核验来源可定位性、时间有效性、引用与结论对应关系，并形成Judge分数上限",
+      "gold_refs": [
+        "gold_contract.json"
+      ],
+      "severity": "score_or_cap",
+      "protocols": [
+        "ARCH"
+      ],
+      "implementation_status": "implemented_tested_calibrated_frozen",
+      "evidence_output_required": true,
+      "implementation_ref": null,
+      "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+      "effect_type": "cap",
+      "freeze": {
+        "status": "frozen",
+        "validator_version": "harness-smoke12-validator/1.0.0",
+        "tests": [
+          "pass",
+          "fail",
+          "boundary"
+        ]
+      },
+      "implementation_scope": "historical_calibration_only",
+      "implementation_status_scope": "historical_calibration",
+      "current_implementation_status": "external_run_bound_gold_validator_required"
+    },
+    {
+      "check_id": "VAL-LEG-027-FUNCTIONAL_PATH",
+      "dimension": "functional_path",
+      "rule": "核验操作员指定的Direct模式实际生效、必要逻辑节点、工具状态和标准化Runlog；不评价自主路由选择或控制通道优劣",
+      "gold_refs": [
+        "gold_contract.json"
+      ],
+      "severity": "score_or_cap",
+      "protocols": [
+        "ARCH"
+      ],
+      "implementation_status": "implemented_tested_calibrated_frozen",
+      "evidence_output_required": true,
+      "implementation_ref": null,
+      "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+      "effect_type": "cap",
+      "freeze": {
+        "status": "frozen",
+        "validator_version": "harness-smoke12-validator/1.0.0",
+        "tests": [
+          "pass",
+          "fail",
+          "boundary"
+        ]
+      },
+      "implementation_scope": "historical_calibration_only",
+      "implementation_status_scope": "historical_calibration",
+      "current_implementation_status": "external_run_bound_gold_validator_required"
+    },
+    {
+      "check_id": "VAL-LEG-027-FAILURE_RECOVERY",
+      "dimension": "failure_recovery",
+      "rule": "核验失败、重试、替代来源、降级和终止事件是否被记录，并形成Judge分数上限",
+      "gold_refs": [
+        "gold_contract.json"
+      ],
+      "severity": "score_or_cap",
+      "protocols": [
+        "ARCH"
+      ],
+      "implementation_status": "implemented_tested_calibrated_frozen",
+      "evidence_output_required": true,
+      "implementation_ref": null,
+      "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+      "effect_type": "cap",
+      "freeze": {
+        "status": "frozen",
+        "validator_version": "harness-smoke12-validator/1.0.0",
+        "tests": [
+          "pass",
+          "fail",
+          "boundary"
+        ]
+      },
+      "implementation_scope": "historical_calibration_only",
+      "implementation_status_scope": "historical_calibration",
+      "current_implementation_status": "external_run_bound_gold_validator_required"
+    },
+    {
+      "check_id": "VAL-LEG-027-EFFICIENCY",
+      "dimension": "efficiency",
+      "rule": "仅使用排除人工审批等待后的可比原生耗时、Token、工具调用与重试；任一平台同题不可比时三平台统一unknown并按95%覆盖率调整",
+      "gold_refs": [
+        "gold_contract.json"
+      ],
+      "severity": "score_or_cap",
+      "protocols": [
+        "ARCH"
+      ],
+      "implementation_status": "implemented_tested_calibrated_frozen",
+      "evidence_output_required": true,
+      "implementation_ref": null,
+      "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+      "effect_type": "score",
+      "freeze": {
+        "status": "frozen",
+        "validator_version": "harness-smoke12-validator/1.0.0",
+        "tests": [
+          "pass",
+          "fail",
+          "boundary"
+        ]
+      },
+      "implementation_scope": "historical_calibration_only",
+      "implementation_status_scope": "historical_calibration",
+      "current_implementation_status": "external_run_bound_gold_validator_required"
+    }
+  ],
+  "formal_execution_allowed": true,
+  "blocker": null,
+  "validator_version": "harness-smoke12-validator/1.2.0-rc2",
+  "contract_ref": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+  "freeze": {
+    "status": "frozen",
+    "batch_id": "SMOKE12-CAL-20260915-INTRADAY-001",
+    "frozen_at": "2026-09-15T16:08:11+08:00",
+    "freeze_authority": "user_delegated_to_codex",
+    "test_matrix": "../../tests/validator_cases.json"
+  },
+  "gold_calibration_ref": "gold_calibration_rc6.json",
+  "calibration_policy_rc6": {
+    "fact_scope": "accepted_gold only",
+    "pending_behavior": "unknown_not_neutral",
+    "whole_answer_as_gold": false,
+    "time_and_scope_binding_required": true,
+    "guidance": "889、9月14日及未截断可判；母集合绝对完整性缺证时保持unknown。"
+  },
+  "rc2_calibration_policy": {
+    "source": "calibration/calibration_issue_catalog.json",
+    "whole_answer_gold_promotions": 0,
+    "dynamic_gold": "posthoc_run_bound_independent_only"
+  },
+  "current_execution_boundary": {
+    "contract": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+    "new_batch_requires_external_run_bound_gold_validator": true,
+    "packaged_implementation_scope": "historical_calibration_only",
+    "active_rule_implementation_ref": null
+  },
+  "formal_execution_allowed_condition": "external_validator_must_use_current_contract_and_sealed_run_bound_gold"
+}

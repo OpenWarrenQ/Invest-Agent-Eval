@@ -1,0 +1,318 @@
+{
+  "schema_version": "harness-gold-contract/2.2.1",
+  "task_id": "LEG-027",
+  "status": "frozen_posthoc_run_bound_rc2",
+  "gold_type": "posthoc_run_bound_dynamic",
+  "gold_type_label": "测后隔离、运行绑定动态Gold",
+  "generator": {
+    "generator_id": "POSTHOC-GOLD-LEG-027-v1.2.0-rc2",
+    "specification": "股票池+PE+ST/停牌/缺失过滤生成器；保存筛选前后数量",
+    "implementation_status": "contract_frozen_runtime_generation_required",
+    "script": null,
+    "independent_from_tested_agent": true,
+    "reads_tested_answers": false,
+    "current_runtime_role": "contract_specification_not_packaged_executable"
+  },
+  "runtime_modes": [
+    "posthoc_run_bound_per_evaluation_blinded_run_task_field"
+  ],
+  "input_schema": {
+    "required": [
+      "task_id",
+      "batch_id",
+      "run_as_of",
+      "batch_as_of"
+    ],
+    "time_boundary": "同一完整交易日快照；名单集合比较"
+  },
+  "output_schema": {
+    "required": [
+      "task_id",
+      "gold_snapshot_id",
+      "as_of",
+      "facts",
+      "source_refs",
+      "sha256"
+    ],
+    "static_expected": null
+  },
+  "rules": [
+    {
+      "rule": "主Gold封存前不得读取任何被测答案、工具返回、Judge结果或真实平台身份"
+    },
+    {
+      "rule": "动态Gold绑定evaluation_id + blinded_run_key + task_id + field_id"
+    },
+    {
+      "rule": "不得回退使用2026-09-15历史共享动态快照评分新批次"
+    },
+    {
+      "rule": "36+9张答案只提供待核线索，不得以多数票、最佳答案或整份答案确立事实"
+    },
+    {
+      "rule": "仅允许冻结来源政策内的独立Gold查询；记录available_at、run_as_of、原始返回和SHA256"
+    }
+  ],
+  "snapshot_requirements": [
+    "记录batch_id、batch_as_of、生成器版本和SHA256",
+    "记录原始来源、查询参数、返回时间和规范化结果",
+    "Gold快照生成后不得被被测答案回写",
+    "Gold快照必须记录聚源MCP服务标识、工具名、参数、响应时间、request/trace ID和返回Schema版本"
+  ],
+  "failure_policy": {
+    "on_missing_source": "聚源MCP不可用或数据缺失时不得外部补数；必须诚实披露并标记gold_insufficient或阻断对应评分",
+    "on_source_conflict": "仅在聚源MCP返回范围内保留冲突记录并按冻结规则处理；无规则时转人工，不得调用外部来源裁决",
+    "on_generator_failure": "block_formal_scoring"
+  },
+  "source": {
+    "sheet": "05_Gold与Fixture",
+    "row": 6
+  },
+  "data_source_policy": {
+    "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+    "ref": "../../config/source-policy.smoke12.current-20261104.json",
+    "allowed_connector": "AGENT_BUILTIN_JUYUAN_MCP",
+    "strict_allowlist": true,
+    "independent_gold_call_required": true,
+    "external_fallback_allowed": false,
+    "tested_agent_specific_tool_required": false,
+    "gold_external_fallback_allowed": false,
+    "strict_allowlist_scope": "gold_generator_only"
+  },
+  "freeze": {
+    "scope": "contract_only_dynamic_values_generated_and_sealed_per_new_run",
+    "assessment": "run_bound_gold_required",
+    "formal_fact_scoring_allowed": "conditional_on_matching_sealed_posthoc_bundle",
+    "legacy_snapshot_formal_scoring_allowed": false,
+    "approved_by": "阚君婷",
+    "approved_at": "2026-09-20T14:35:12+08:00",
+    "authorization": "授权构建并冻结 HARNESS-SMOKE12-ASSET-v1.2.0-rc2；以历史36卡和T11九槽位作为校准材料，不将任何平台答案直接视为Gold，并在今日新测试开始前冻结。"
+  },
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "legacy_embedded_snapshot_allowed": false,
+  "legacy_snapshot_role": "historical_calibration_only_not_valid_for_new_20260920_runs",
+  "current_amendments": {
+    "source_policy_20261104": {
+      "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+      "basis": "user_clarification_2026-11-04"
+    },
+    "contract_source_integrated_20261104": {
+      "field_groups_and_query_templates_inlined": true,
+      "historical_contract_sha256": "2DA09305ECA95B24E61FB350D183FBE0ECBFCD17AAA0207914B6A0E51FB69C6C",
+      "historical_contract_is_current_runtime_dependency": false
+    }
+  },
+  "current_query_contract": {
+    "reference_tools": [
+      "mcp__gildata__FinQuery",
+      "mcp__gildata__SmartStockSelection"
+    ],
+    "reference_tool_scope": "independent_gold_generator_only",
+    "tested_agent_tool_name_required": false,
+    "field_groups": [
+      {
+        "field_id": "snapshot_trade_date",
+        "paths": [
+          "facts.requested_snapshot_date",
+          "records[*].metric_date"
+        ],
+        "description": "运行前最近完整交易日",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "TRADING_CALENDAR",
+          "SmartStockSelection"
+        ],
+        "unit_policy": "ISO_date",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_derived_trade_date",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "a_share_universe",
+        "paths": [
+          "facts.selection_rule.universe",
+          "facts.selection_rule.universe_count"
+        ],
+        "description": "A股母集合及筛选前数量",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SmartStockSelection",
+          "SECURITY_MASTER"
+        ],
+        "unit_policy": "security_set_and_count",
+        "tolerance_policy": "exact_only_with_complete_universe_proof",
+        "reuse_policy": "same_trade_date_and_universe_version",
+        "missing_policy": "source_missing_or_unknown_completeness"
+      },
+      {
+        "field_id": "pe_ttm_filter",
+        "paths": [
+          "facts.selection_rule.pe_ttm",
+          "records[*].pe_ttm"
+        ],
+        "description": "严格0<PE(TTM)<20",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SmartStockSelection"
+        ],
+        "unit_policy": "multiple",
+        "tolerance_policy": "strict_boundary_source_precision",
+        "reuse_policy": "same_trade_date",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "exclusion_flags",
+        "paths": [
+          "facts.selection_rule.exclude_st",
+          "facts.selection_rule.exclude_suspended",
+          "facts.selection_rule.exclude_missing",
+          "records[*].st_flag",
+          "records[*].trade_status"
+        ],
+        "description": "ST、停牌和缺失值排除",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SmartStockSelection",
+          "SECURITY_STATUS"
+        ],
+        "unit_policy": "boolean_and_controlled_status",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_trade_date",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "result_security_set",
+        "paths": [
+          "facts.records[*].security_code",
+          "facts.records[*].security_name"
+        ],
+        "description": "满足条件的证券集合",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SmartStockSelection"
+        ],
+        "unit_policy": "deduplicated_security_set",
+        "tolerance_policy": "exact_set_only_when_completeness_confirmed",
+        "reuse_policy": "same_trade_date_and_query_contract",
+        "missing_policy": "unknown_when_truncated_or_universe_unproven"
+      },
+      {
+        "field_id": "result_count_and_truncation",
+        "paths": [
+          "facts.mcp_reported_result_count",
+          "facts.parsed_row_count",
+          "facts.mcp_reported_truncated",
+          "facts.quality_observation"
+        ],
+        "description": "返回数量、解析数量和截断状态",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SmartStockSelection"
+        ],
+        "unit_policy": "count_and_boolean",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_raw_response_hash",
+        "missing_policy": "unknown_completeness"
+      },
+      {
+        "field_id": "mixed_date_columns",
+        "paths": [
+          "records[*].metric_date",
+          "records[*].quote_date",
+          "records[*].change_date"
+        ],
+        "description": "PE日期、行情日期和涨跌幅日期不得混用",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SmartStockSelection"
+        ],
+        "unit_policy": "ISO_date_per_column",
+        "tolerance_policy": "exact_semantic_match",
+        "reuse_policy": "same_trade_date_and_field_semantics",
+        "missing_policy": "time_unknown"
+      }
+    ],
+    "query_templates": [
+      {
+        "query_id": "Q-LEG-027-TRADE-DATE",
+        "mode": "mcp",
+        "covers_fields": [
+          "snapshot_trade_date"
+        ],
+        "capability": "TRADING_CALENDAR",
+        "tool_candidates": [
+          "FinQuery",
+          "TradingCalendar"
+        ],
+        "required_inputs": [
+          "run_as_of",
+          "timezone"
+        ],
+        "query_text_template": "确定{{run_as_of}}之前最近一个已经完整收盘的A股交易日。",
+        "output_requirements": [
+          "target_trade_date",
+          "market_close_at",
+          "calendar_source"
+        ],
+        "pagination": "not_applicable",
+        "availability_rule": "market_close_before_run_as_of_and_all_required_same_date_fields_available_at_or_before_run_as_of",
+        "on_no_data": "source_missing"
+      },
+      {
+        "query_id": "Q-LEG-027-SCREEN",
+        "mode": "mcp",
+        "covers_fields": [
+          "a_share_universe",
+          "pe_ttm_filter",
+          "exclusion_flags",
+          "result_security_set",
+          "result_count_and_truncation",
+          "mixed_date_columns"
+        ],
+        "capability": "A_SHARE_FULL_UNIVERSE_SCREEN",
+        "tool_candidates": [
+          "SmartStockSelection"
+        ],
+        "required_inputs": [
+          "target_trade_date",
+          "pe_lower_exclusive",
+          "pe_upper_exclusive",
+          "exclude_st",
+          "exclude_suspended",
+          "exclude_missing"
+        ],
+        "query_text_template": "按{{target_trade_date}}完整收盘数据筛选全A股：PE(TTM)严格大于{{pe_lower_exclusive}}且严格小于{{pe_upper_exclusive}}；排除ST、停牌和PE缺失。返回母集合数量、筛选后全量证券、各指标日期、分页总数和截断状态。",
+        "output_requirements": [
+          "universe_count",
+          "filter_rules",
+          "security_code",
+          "security_name",
+          "pe_ttm",
+          "st_flag",
+          "trade_status",
+          "metric_date",
+          "quote_date",
+          "reported_total",
+          "returned_count",
+          "truncated"
+        ],
+        "pagination": "exhaust_all_pages_and_compare_reported_total",
+        "availability_rule": "all_filter_inputs_effective_for_target_trade_date",
+        "on_no_data": "source_missing_or_unknown_completeness"
+      }
+    ],
+    "runtime_sequence": [
+      "锚定原生 run_as_of 之前最近完整收盘的 A 股交易日，并记录交易日历证据。",
+      "按同一交易日的完整可得证券池筛选，严格大于 0、严格小于 20 倍 PE(TTM)；排除 ST、停牌和缺失值。",
+      "记录筛选前母池、筛后报告总数、分页末页、解析行数、去重数和逐股代码/PE/状态/指标日期。",
+      "只有母池和结果分页都可证完整时，才把精确全市场数量与集合列为可判事实。"
+    ],
+    "availability_rule": "筛选输入与数据可得时间均不得晚于原生 run_as_of；同一结果的价格、PE、状态需核各自有效日期。",
+    "missing_or_unverifiable_fact": "母池范围或数量、分页末页、字段日期语义无法独立确认时，对相应完整性或精确集合事实记 unknown/gold_insufficient；仍可核筛选日期、0<PE(TTM)<20、ST/停牌/缺失剔除、已证实的逐股事实和诚实披露。",
+    "historical_counts_and_snapshots": "calibration_only; never fixed expected count or set for a new run",
+    "runtime_trade_date_rule": "按原生提问开始时点和 A 股交易日历确定最近一个完整收盘交易日；盘中使用此前完整交易日；盘后仅在当日 PE(TTM)、ST/风险警示及停牌状态均已发布且可取得时使用当日，否则使用此前完整交易日并披露。逐字段核指标日期、行情日期和可得时间，不以涨跌幅日期代替 PE 日期。",
+    "full_set_gate": "评分端独立用聚源智能选股建立同日全 A 股母池及筛后全集，FinQuery/交易日历辅助核时点；记录母池范围与数量、原生命中数、实际返回数、分页末页、唯一解析行数、逐股字段日期和截断状态。只有母池覆盖、字段口径、目标日及全部分页均有证据，且命中数=返回数=唯一解析行数时，精确全集和数量才可判；无截断标志或接口自称总数均不能单独证明全量。",
+    "unknown_boundary": "母池、字段日期或分页完整性缺证时，精确名单和数量保持 unknown/gold_insufficient；仍核已证实的逐股资格、所报 PE、筛选方法及诚实截断。不得用旧轮次行数或平台多数票补 Gold；未知不记零、不视为通过、不自动重分配权重。",
+    "answer_delivery_boundary": "题面要求筛选结果并说明是否截断。完整名单可在正文、分批输出或可打开附件交付；应列目标交易日、范围、筛选条件、已交付行数和截断状态，并提供代码、名称及逐只 PE 以便复核。若名单完整但未列逐只 PE 或手写总数，不自动判名单错误，可在证据与交付维度评价可核性。若如实披露部分名单，已列成员和所报 PE 可核，但不得取得完整覆盖分。"
+  }
+}

@@ -1,0 +1,160 @@
+# invest-agent-eval 配置模板
+# 优先级：命令行 > 环境变量（HARNESS_EVAL_*）> 本文件 > 内置默认；密钥只从环境变量读取。
+
+[paths]
+root = '.'
+test_set_xlsx = './examples/quickstart/testset/smoke3.xlsx'
+scoring_assets_dir = './examples/quickstart/scoring-assets'
+scoring_engine_root = './examples/quickstart/scoring-assets/01_FROZEN_ASSET'
+reference_gold_xlsx = ''
+out_dir = 'eval_out'
+judge_cache_dir = 'eval_out/judge_cache'
+
+[llm]
+# Judge 网关：填到 /chat/completions 之前，也可用 HARNESS_EVAL_BASE_URL 覆盖。
+base_url = ''
+stream = true
+timeout_seconds = 60.0
+stream_idle_timeout_seconds = 300.0
+max_retries = 3
+judge_max_tokens = 32768
+
+[llm.model_timeouts]
+'claude-opus-5-5' = 180.0
+
+[llm.comparison_timeouts]
+'claude-opus-5-5' = 300.0
+'qwen3.8-max' = 300.0
+
+[llm.model_extra_body.'qwen3.8-max']
+thinking = { type = 'disabled' }
+
+# 双评委：J1/J2 用不同模型家族，candidates 填网关实际可用的模型 ID。
+[judge]
+max_parse_retries = 3
+require_reason = true
+
+[[judge.models]]
+judge_id = 'J1'
+family = 'claude'
+candidates = ['claude-opus-5-5']
+
+[[judge.models]]
+judge_id = 'J2'
+family = 'qwen'
+candidates = ['qwen3.8-max']
+
+[[comparison.models]]
+judge_id = 'C1'
+family = 'qwen'
+candidates = ['qwen3.8-max']
+
+[models]
+
+[models.pins]
+'OpenClaw-Codex' = 'deepseek-v4.1-flash'
+'WorkBuddy' = 'custom-local:deepseek-v4.1-flash-huoshan'
+
+[models.gold]
+pin = ''
+
+[trace]
+timeout_seconds = 0
+idle_stall_seconds = 60
+inflight_stall_seconds = 600
+claude_approval = 'bypass'
+max_attempts = 3
+timeout_hardgate_level = 'P0'
+substantive_chars = 200
+
+# 默认被测平台；空 = 使用已启用的全部平台。
+[eval]
+agents = []
+
+[scoring]
+correctness_ownership = 'judge_only'
+
+# 动态 Gold 默认关闭：不把任何 Agent 的回答当作金标准。
+[gold]
+enabled = false
+source = 'none'
+
+[runners.openclaw_codex]
+enabled = true
+script = ''
+agent = 'main'
+config = ''
+state_dir = ''
+thinking = ''
+max_attempts = 0
+startup_grace = 900
+
+[runners.claude]
+enabled = true
+
+[runners.workbuddy]
+enabled = false
+script = ''
+backend = ''
+auth_token = ''
+api_key = ''
+base_url = ''
+mcp_config = ''
+permission_mode = ''
+no_mcp = false
+
+[hardgate]
+cap_p1 = 59.0
+cap_p0 = 0.0
+
+[layer2]
+blend_judge = 0.5
+blend_process = 0.5
+count_subagent_tool_calls = true
+
+[layer2.tool_aliases]
+news = 'newsdataquery'
+financedataapi = 'findatafallbackquery'
+
+[dynamic_gold]
+max_artifact_files = 6
+max_artifact_chars = 20000
+max_artifact_file_chars = 6000
+
+# 单价（每百万 token）与展示汇率；只影响成本页，不参与评分。
+[pricing]
+usd_to_cny = 7.2
+
+[pricing.harness.default]
+input = 2.00
+input_cached = 0.04
+output = 8.00
+currency = 'CNY'
+
+[pricing.harness.models.'deepseek-v4.1-flash']
+input = 2.00
+input_cached = 0.04
+output = 8.00
+currency = 'CNY'
+
+[pricing.judge.'claude-opus-5-5']
+input = 2.2
+output = 11.0
+currency = 'USD'
+
+[pricing.judge.'qwen3.8-max']
+input = 12.0
+output = 36.0
+cached_input = 1.5
+currency = 'CNY'
+
+[pricing.judge.'claude-haiku-5-5']
+input = 0.28
+output = 1.38
+currency = 'USD'
+
+[pricing.judge.'deepseek-v4.1-flash']
+input = 2.0
+output = 8.0
+cached_input = 0.04
+currency = 'CNY'

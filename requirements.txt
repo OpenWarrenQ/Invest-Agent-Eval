@@ -1,0 +1,15 @@
+# 运行依赖（Python 3.11+；3.12 实测可用）
+openpyxl>=3.1        # 轨迹工作簿、评测结果工作簿与报告的读写
+
+# 可选依赖：缺失时会退化成其它实现，不报错
+#   PyYAML    dsh 派生 preset 的 best-effort 语法校验（缺了就跳过校验）
+#   zstandard dsh / openclaw-codex 事件流 zstd 解压；dsh 缺了退回系统 zstd 命令行
+#   zstd 命令行（非 pip）同上，runners/dsh_trace_eval.py 会依次尝试
+#   python-docx  交付物 .docx 的正文抽取（缺了只登记文件名与大小）
+#   python-pptx  交付物 .pptx 的正文抽取（同上）
+#   pypdf        交付物 .pdf  的正文抽取（同上）
+#PyYAML>=6.0
+#zstandard>=0.22
+#python-docx>=1.1
+#python-pptx>=0.6
+#pypdf>=4.0

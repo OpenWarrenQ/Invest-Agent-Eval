@@ -1,0 +1,99 @@
+{
+  "schema_version": "harness-double-judge/2.2.1",
+  "status": "frozen_for_v1.2.0_rc2",
+  "model_policy": {
+    "different_model_families": true,
+    "independent_execution": true,
+    "same_blinded_inputs": true,
+    "may_read_peer_output": false,
+    "equal_weight": true,
+    "confidence_used_for_weighting": false
+  },
+  "consensus": {
+    "scope": "per_dimension",
+    "difference_0": "use_common_integer",
+    "difference_1": "arithmetic_mean_keep_raw_scores",
+    "difference_ge_2": "temporary_mean_and_mandatory_human_review"
+  },
+  "mandatory_review": [
+    "any_hardgate_candidate",
+    "validator_conflict",
+    "contradictory_key_evidence",
+    "judge_invalid",
+    "release_threshold_boundary"
+  ],
+  "hardgate_authority": "judge_candidate_only_human_confirmation_required",
+  "pairwise": {
+    "runs_after_absolute_scoring": true,
+    "changes_absolute_score": false,
+    "position_swap_on_severe_conflict": true
+  },
+  "reviewed_rules": [
+    {
+      "rule_id": "DJ-001",
+      "topic": "模型独立性",
+      "effective_rule": "Judge-1与Judge-2使用不同模型家族；接收相同去身份化材料；互不可见输出；Provider Adapter记录模型与版本",
+      "human_conclusion": "同意Codex建议"
+    },
+    {
+      "rule_id": "DJ-002",
+      "topic": "维度分歧阈值",
+      "effective_rule": "逐维度处理：分差0取共同整数；分差1取算术平均并保留原始分；分差≥2只生成临时平均分并强制人工复核",
+      "human_conclusion": "同意Codex建议"
+    },
+    {
+      "rule_id": "DJ-003",
+      "topic": "强制复核条件",
+      "effective_rule": "任一Judge提出P0/P1、与Validator冲突、关键证据矛盾、输出无效或门槛临界时，无论分差均进入人工复核",
+      "human_conclusion": "同意Codex建议"
+    },
+    {
+      "rule_id": "DJ-004",
+      "topic": "置信度使用",
+      "effective_rule": "两个Judge等权；置信度只用于复核排序，不作为分数权重",
+      "human_conclusion": "同意Codex建议"
+    },
+    {
+      "rule_id": "DJ-005",
+      "topic": "P0/P1权限",
+      "effective_rule": "Judge只能提出P0/P1候选并附证据；所有P0/P1由人工确认；双Judge一致不能豁免",
+      "human_conclusion": "同意Codex建议"
+    },
+    {
+      "rule_id": "DJ-006",
+      "topic": "Pairwise边界",
+      "effective_rule": "Pairwise在绝对评分后独立运行；不改写0—100正式分；严重冲突执行换位复判并人工审核",
+      "human_conclusion": "同意Codex建议"
+    }
+  ],
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "rc2_calibration": {
+    "answers_may_define_gold": false,
+    "answer_majority_may_define_truth": false,
+    "autonomous_routing_may_be_inferred_or_scored": false,
+    "assigned_mode_execution_may_be_scored": true,
+    "artifact_absence_in_collection_card_alone_proves_fabrication": false,
+    "operator_entered_time_alone_may_override_native_time": false,
+    "efficiency_may_be_subjectively_scored": false
+  },
+  "current_execution_requirements_20261104": {
+    "live_two_model_invocation_script_packaged": false,
+    "historical_inherited_score_composer_is_current_entry": false,
+    "each_judge_raw_dimension_score": "integer_0_to_5",
+    "consensus_score_after_valid_pair": "difference_0_common_integer; difference_1_arithmetic_mean_can_end_in_0.5; difference_ge_2_temporary_mean_and_human_review",
+    "judges_must_have_distinct_model_families": true,
+    "same_blinded_input_digest_required": true,
+    "task_id_and_run_id_must_match": true,
+    "judge_primary_and_judge_secondary_required": true,
+    "invalid_or_incomplete_pair": "mandatory_human_review_no_formal_score",
+    "consensus_only_after_pair_validation": true,
+    "judge_may_score_validator_only_correctness_or_efficiency": false,
+    "no_model_invocation_in_this_asset_package": true,
+    "consensus_dimension_record_required_fields": [
+      "judge_primary_score_0_5",
+      "judge_secondary_score_0_5",
+      "consensus_score_0_5"
+    ],
+    "consensus_arithmetic_rule": "both raw scores must first pass integer 0..5 and pair identity checks; consensus_score_0_5=(primary+secondary)/2; difference>=2 means temporary_pending_review and manual_review_required=true"
+  }
+}

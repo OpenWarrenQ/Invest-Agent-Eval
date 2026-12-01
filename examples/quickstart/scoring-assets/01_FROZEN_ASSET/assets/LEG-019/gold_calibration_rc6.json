@@ -1,0 +1,78 @@
+{
+  "schema_version": "harness-gold-calibration/1.0.0",
+  "calibration_id": "SMOKE12-GOLD-RECAL-36CARD-20260915-RC6",
+  "candidate_release_id": "HARNESS-SMOKE12-ASSET-v1.1.0-rc6",
+  "task_id": "LEG-019",
+  "role_contract": "36份回收卡是评分资产的校准材料，用来补充、核对和冻结动态事实 Gold；它们不是正式测评样本，也不是能力上限，更不能把其中任一回答整体当成标准答案。",
+  "formal_scoring_allowed": false,
+  "source_baseline": "HARNESS-SMOKE12-ASSET-v1.1.0-rc4",
+  "source_gold_ref": "gold_snapshot.json",
+  "evidence_cards": [
+    {
+      "task_id": "LEG-019",
+      "base_id": "CODEX",
+      "declared_base_id": "CODEX",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-019-ARCH-C-R1",
+      "run_as_of": "不可见（产品黑盒）",
+      "batch_as_of": "2026-09-15",
+      "market_phase": "盘中",
+      "relative_path": "Codex/LEG-019/answer.txt",
+      "sha256": "BC238EE499B562662E6AE1541ACA8657B76A3C029B22BF32E4BB13A5854E107A"
+    },
+    {
+      "task_id": "LEG-019",
+      "base_id": "DEEPSEEK_HARNESS",
+      "declared_base_id": "DEEPSEEK_HARNESS",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-019-ARCH-B-R1",
+      "run_as_of": "2026-09-15T10:03:29+08:00",
+      "batch_as_of": "2026-09-15",
+      "market_phase": "盘后",
+      "relative_path": "DeepSeek_Harness/LEG-019/answer.txt",
+      "sha256": "C9536EE507FA6D8563FC067C531C3F7E9DA8770809C85AC991CB7B45E5EBA069"
+    },
+    {
+      "task_id": "LEG-019",
+      "base_id": "BASELINE_ASSISTANT",
+      "declared_base_id": "BASELINE_ASSISTANT",
+      "base_id_normalization": null,
+      "run_id": "HARNESS-SMOKE12-GOLD-BUILD-20260915-001-LEG-019-ARCH-A-R1",
+      "run_as_of": "2026-09-15T10:03:00+08:00",
+      "batch_as_of": "不可见（产品黑盒）",
+      "market_phase": "盘中（2026-09-15 10:03，A股交易时段）",
+      "relative_path": "Baseline/LEG-019/answer.txt",
+      "sha256": "17BF50A245118A7735F25DE315C8EF375361E246A48EFCCB28276139526766F1"
+    }
+  ],
+  "adjudication": {
+    "task_id": "LEG-019",
+    "kind": "历史分红",
+    "rc4_assessment": "partial",
+    "difference": "近期方案三卡基本一致；早期记录在报告年度、实施年度、除权/到账日期及总次数上存在口径差异。",
+    "accepted_gold": [
+      "rc4的22条含现金派息记录继续作为主Gold，其中2026中期为预案、不是已实施分红。",
+      "2026中期10派1.3元、合计约10.50亿元；2025年度10派2.5元、2025中期10派0.7元。",
+      "2024年度10派1.56元、2024中期10派1.0元、2023年度10派2.38元、2022年度10派1.9元。"
+    ],
+    "pending": [
+      "2016年前逐条除权日/到账日；累计次数与累计金额须在统一报告年度口径下重算。"
+    ],
+    "excluded": [
+      "把‘连续19年’或‘21次已实施’直接替代rc4的记录定义。"
+    ],
+    "proposal": "冻结近期方案与状态；早期日期和累计统计保持不可评分，直到逐行主源复核。",
+    "effective_assessment": "partial",
+    "gold_change": "recent_history_confirmed_early_history_bounded",
+    "validator_impact": "先核对方案、状态和报告期；不得因实施年/报告年表述差异机械判错。",
+    "judge_impact": "累计口径未声明时不得给满分；未冻结早期日期不参与事实扣分。",
+    "hardgate_impact": "只有与已冻结近期方案实质冲突且证据可定位时才生成候选。"
+  },
+  "freeze": {
+    "status": "frozen",
+    "authority": "user_delegated_to_codex",
+    "frozen_at": "2026-09-15T19:27:43+08:00",
+    "scope": "fact_level_only",
+    "whole_answer_promotion_prohibited": true
+  }
+}

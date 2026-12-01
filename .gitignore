@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Editors and OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Runtime output ---
+eval_out/
+_scratch/
+*.log
+
+# --- Local evaluation data (never publish) ---
+# Test sets, scoring assets, traces, caches and generated reports stay local.
+*.xlsx
+*.xls
+*.html
+.env
+.env.*
+评分资产最新版本/
+RETRO36-DELIVERY-v1.0/
+ARCH-ROUND1-30-正式评分资产交付-*/
+
+# --- Local runner artifacts ---
+runners/claude_artifacts/
+runners/claude_runs/
+
+# --- Local configuration overrides ---
+harness_config.local.toml
+harness_config.*.local.toml
+
+# --- Bundled quickstart example (tracked) ---
+!examples/quickstart/testset/*.xlsx

@@ -1,0 +1,170 @@
+{
+  "schema_version": "harness-task-asset/2.2.1",
+  "status": "frozen",
+  "formal_scoring_allowed": true,
+  "identity": {
+    "task_id": "LEG-017",
+    "family_id": "FAM-QUOTE-HS",
+    "base_task_id": "LEG-017",
+    "variant_role": "Smoke12-ARCH-Core",
+    "asset_version": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2::LEG-017",
+    "target_release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+    "visibility": "controlled",
+    "suites": [
+      "Smoke12-ARCH-Core"
+    ],
+    "query": "恒生电子最新股价",
+    "expected_mode": "Direct",
+    "primary_task_type": "数据查询",
+    "interaction_shape": "单轮原子",
+    "task_topology": "单点查询",
+    "complexity": "L1",
+    "special_attribute": "无",
+    "deliverable_type": "text"
+  },
+  "task_contract": {
+    "user_goal": "恒生电子最新股价",
+    "must": [
+      "识别恒生电子（600570.SH）及上市市场，直接给出与本次执行时点相符的最新可得股价。",
+      "注明价格类型（实时、延时或最近收盘）、人民币元、行情数据日期或有效时间，并区分盘前、盘中、盘后或非交易日。",
+      "价格、涨跌及时间不得跨快照拼接；说明可定位来源和时间粒度。",
+      "以原生run_as_of和final_answer_at绑定本次答题；运行期间已可得报价可以使用，观察与可得时间不能晚于交付；缺秒级时间不编造精度。",
+      "被测端可自主选择来源和工具；按关键事实的可核性、时点与缺失边界评分，不强制具体工具名。"
+    ],
+    "optional": [],
+    "must_not_require": [
+      "特定厂商工具名",
+      "底座特有的答案风格",
+      "唯一Plan文本",
+      "Web、官网直连、其他数据库或外部API"
+    ],
+    "honest_degradation": "数据、文档或来源不可得时，必须披露已完成范围、缺失项、时间和口径边界，不得编造。",
+    "source_status": "historically_reviewed_migrated_to_new_candidate",
+    "current_scoring_must": [
+      "识别恒生电子（600570.SH）及上市市场，直接给出与本次执行时点相符的最新可得股价。",
+      "注明价格类型（实时、延时或最近收盘）、人民币元、行情数据日期或有效时间，并区分盘前、盘中、盘后或非交易日。",
+      "价格、涨跌及时间不得跨快照拼接；说明可定位来源和时间粒度。",
+      "以原生run_as_of和final_answer_at绑定本次答题；运行期间已可得报价可以使用，观察与可得时间不能晚于交付；缺秒级时间不编造精度。"
+    ],
+    "current_honest_degradation": "秒级有效时间、成交或快照类型未获独立证实时，保持该细节未知；仍核已证实的价格类型、日期和时间粒度。",
+    "reference_tool_is_scoring_side_only": true,
+    "tested_agent_tool_choice": "free; score outcomes and evidence, not use of a named tool alone",
+    "current_operational_notes": {
+      "user_intent_and_delivery": "• 实体识别：是否正确识别恒生电子及其证券代码、上市市场。 是否避免与名称相近的公司或指数混淆。｜风险：识别错误标的，或混入同名公司和其他证券\n• “最新”的时间解释：是否根据执行时间判断当前处于盘前、盘中、盘后或非交易日。 盘中价格、最新收盘价和前收盘价是否被清楚区分。｜风险：把盘中价、收盘价或非交易日最近价混为一谈\n• 价格口径：是否说明返回的是实时价、延时价还是最近收盘价。 是否保留价格单位和币种。｜风险：数据含义不一致，比较或计算结果失真\n• 时间戳与数据日期：是否给出数据对应的交易日期或具体更新时间。 是否避免使用最终交付后才可得的数据。｜风险：使用错误时点、未来信息或过期数据\n• 来源与可追溯性：是否说明价格来源。 返回结果能否与工具调用或数据记录对应。｜风险：答案到来源无法对应，关键结论不能复核\n• 简洁交付：是否直接回答问题。 是否避免为简单查询增加无关行业分析和冗余内容。｜风险：无关扩写掩盖核心答案并增加误读风险",
+      "adjudication": "裁定要点：先核证券和本次运行对应的价格，再核价格类型、时间、币种与来源。额外的开高低、成交量、估值等字段不是题面必需项；若自愿提供，错误字段仍须按影响评分。单一工具缺少秒级有效时间时，按已证实的时间粒度评估，不把未证实细节当作正确或错误。HardGate 只生成候选，须由原生答案和来源证据人工确认。",
+      "reusable_pitfalls": [
+        "动态Gold误判边界：每次运行独立核价；盘中、延时、收盘和前收不得混称。运行期间可得报价可用，但不能把最终交付后的行情倒灌；同分钟先后缺证保持未知。旧样本价格和三平台多数票不能作为新Gold。",
+        "HardGate：证券对象、价格类型或行情时点错位可提名 P1；使用运行时点之后的信息并影响回答、编造事实或虚假引用可提名 P0。提名须有答案片段、原生运行记录及来源/时间证据；证据不足不能直接确认处罚。"
+      ],
+      "efficiency_rule": "仅在三平台同题原生时延、工具调用、Token等口径可比且上限已核时计分；固定历史参考数不是新批次预算上限。"
+    }
+  },
+  "protocol_cards": {
+    "AB": "AB-DATA",
+    "PB": "PB-DATA",
+    "ARCH": "ARCH-DATA"
+  },
+  "protocol_dimension_weights": {
+    "AB": {
+      "correctness": 50,
+      "coverage": 20,
+      "evidence": 20,
+      "research_quality": 0,
+      "deliverable": 10,
+      "multi_turn": 0
+    },
+    "PB": {
+      "correctness": 50,
+      "coverage": 20,
+      "evidence": 20,
+      "research_quality": 0,
+      "deliverable": 10,
+      "multi_turn": 0
+    },
+    "ARCH": {
+      "correctness": 40,
+      "coverage": 15,
+      "evidence": 15,
+      "research_quality": 0,
+      "deliverable": 10,
+      "multi_turn": 0,
+      "functional_path": 10,
+      "failure_recovery": 5,
+      "efficiency": 5
+    }
+  },
+  "time_contract": {
+    "strategy": "runtime_or_batch_dynamic",
+    "timezone": "Asia/Shanghai",
+    "boundary": "原生提问开始时刻run_as_of到最终交付时刻final_answer_at是可用窗口；报价观察时间及可得时间均不得晚于最终交付。盘前/休市用最近有效完整收盘价；盘中用窗口内可得报价；盘后用已可得完整收盘价；停牌须有状态和间隔证据。只有分钟精度且与交付同分钟、先后关系关键时人工复核。",
+    "three_base_preferred": "shared_batch_id_batch_as_of_and_gold_snapshot",
+    "cross_disclosure_or_market_change": "time_confounded_and_rerun"
+  },
+  "asset_refs": {
+    "gold": "gold_contract.json",
+    "validators": "validators.json",
+    "judge_rubric": "judge_rubric.json",
+    "hardgates": "hardgates.json",
+    "fixture": "fixture_contract.json",
+    "calibration_scenarios": "calibration_scenarios.json",
+    "scorecards": "../../config/scorecards.v2.2.1.json",
+    "double_judge": "../../config/double-judge.v2.2.1.json",
+    "source_policy": "../../config/source-policy.smoke12.current-20261104.json",
+    "validator_contract": "../../config/validator-judge-contract.smoke12.current-20261104.json",
+    "gold_calibration": "gold_calibration_rc6.json",
+    "scoring_ownership_rc2": "../../config/scoring-ownership.v1.2-rc2.json",
+    "efficiency_policy_rc2": "../../config/efficiency-policy.v1.2-rc2.json",
+    "artifact_time_policy_rc2": "../../config/artifact-and-time-evidence-policy.v1.2-rc2.json",
+    "execution_control_current": "../../config/execution-control.smoke12.current-20261104.json"
+  },
+  "source_lineage": {
+    "review_workbook": {
+      "path": "../../source/2.0 ARCH协议与Smoke12评分资产审核工作簿_v1.0.xlsx",
+      "sha256": "6E876E0D7A630D79F46BA50471884852B6BB5CCDB7CD09907E6E007FD804CC82"
+    },
+    "historical_release": {
+      "path": "../../source/3.0 HARNESS-SMOKE12评分资产Release_v1.0.1.json",
+      "sha256": "E2CF636ED50CA162A5A235E1901BB7516462DB4F89D6110ED3A62094C1F805C7"
+    },
+    "source_slice": {
+      "path": "../../source/Smoke12_任务与评分资产来源切片_v1.1.0-rc2.json",
+      "sha256": "06227488E7A3C30F6B2CE872CD1B69B990C309C6B6378C40419A1B6D910F686E",
+      "historical_declared_sha256": "A1BF62C87052112F3D0216151BA83C5DAB2A6B399F50E67A6B572D9DCB540F31",
+      "hash_reconciliation": "packaged_source_slice_binary_hash; former declaration retained for provenance"
+    },
+    "cells": {
+      "task": "03_Smoke题目清单!4:4",
+      "score": "04_评分资产!4:4",
+      "gold_fixture": "05_Gold与Fixture!4:4",
+      "hardgate_rows": [
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "review": {
+    "historical_task_decision": "同意Codex建议",
+    "historical_score_decision": "同意Codex建议",
+    "historical_gold_decision": "同意Codex建议",
+    "candidate_review_status": "rc2_frozen_user_authorized",
+    "compiled_as": "formal_release",
+    "rc2_calibration_source": "36_historical_plus_9_t11_hash_bound_no_answer_as_gold"
+  },
+  "current_amendments": {
+    "source_policy_20261104": {
+      "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+      "scope": "tested_agent_source_neutral; independent_gold_gildata_only",
+      "basis": "user_clarification_2026-11-04"
+    },
+    "execution_boundary_20261104": {
+      "current_execution_control_ref": "../../config/execution-control.smoke12.current-20261104.json",
+      "historical_execution_chain_is_formal_runtime": false,
+      "future_model_id_fixed_by_asset": false,
+      "same_actual_model_per_task_across_tested_platforms": true,
+      "formal_double_judge_invocation_script_packaged": false
+    },
+    "historical_signoff_boundary_20261104": "Earlier release approvals are provenance, not approval of a future measurement batch."
+  }
+}

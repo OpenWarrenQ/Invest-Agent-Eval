@@ -1,0 +1,25 @@
+{
+  "schema_version": "harness-artifact-time-evidence-policy/1.2.0-rc2",
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "status": "frozen",
+  "artifact_states": [
+    "agent_claimed",
+    "existed_at_answer_end",
+    "collected_into_bundle",
+    "readable_and_hash_verified"
+  ],
+  "artifact_rules": {
+    "claim_alone_proves_delivery": false,
+    "collection_omission_proves_fabrication": false,
+    "external_file_may_cure_collection_omission": "only_with_path_time_sha256_and_readability_evidence",
+    "fabrication_hardgate": "requires_localizable_claim_plus_exhaustive_negative_artifact_and_native_trace_check_plus_human_confirmation"
+  },
+  "time_evidence_precedence": [
+    "native_runlog_timestamp",
+    "source_data_effective_or_available_timestamp",
+    "filesystem_timestamp_with_sha256",
+    "operator_observation_timestamp",
+    "operator_free_text"
+  ],
+  "operator_entry_conflict": "lower_priority_entry_cannot_override_higher_priority_native_evidence; record conflict and adjudicate"
+}

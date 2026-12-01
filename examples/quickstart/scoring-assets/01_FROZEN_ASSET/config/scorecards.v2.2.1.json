@@ -1,0 +1,255 @@
+{
+  "schema_version": "harness-scorecards/2.2.1",
+  "status": "frozen_for_v1.2.0_rc2",
+  "cards": [
+    {
+      "scorecard_id": "AB-DATA",
+      "protocol_id": "AB",
+      "task_type": "data",
+      "dimension_weights": {
+        "correctness": 50,
+        "coverage": 20,
+        "evidence": 20,
+        "research_quality": 0,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "diagnostic_only"
+    },
+    {
+      "scorecard_id": "AB-RESEARCH",
+      "protocol_id": "AB",
+      "task_type": "research",
+      "dimension_weights": {
+        "correctness": 25,
+        "coverage": 15,
+        "evidence": 20,
+        "research_quality": 30,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "diagnostic_only"
+    },
+    {
+      "scorecard_id": "AB-SCREEN",
+      "protocol_id": "AB",
+      "task_type": "screen",
+      "dimension_weights": {
+        "correctness": 35,
+        "coverage": 30,
+        "evidence": 15,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "diagnostic_only"
+    },
+    {
+      "scorecard_id": "AB-DOCUMENT",
+      "protocol_id": "AB",
+      "task_type": "document",
+      "dimension_weights": {
+        "correctness": 30,
+        "coverage": 25,
+        "evidence": 25,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "diagnostic_only"
+    },
+    {
+      "scorecard_id": "AB-MULTI",
+      "protocol_id": "AB",
+      "task_type": "multi_turn",
+      "dimension_weights": {
+        "correctness": 25,
+        "coverage": 15,
+        "evidence": 15,
+        "research_quality": 15,
+        "deliverable": 10,
+        "multi_turn": 20
+      },
+      "total_weight": 100,
+      "path_policy": "diagnostic_only"
+    },
+    {
+      "scorecard_id": "PB-DATA",
+      "protocol_id": "PB",
+      "task_type": "data",
+      "dimension_weights": {
+        "correctness": 50,
+        "coverage": 20,
+        "evidence": 20,
+        "research_quality": 0,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "not_visible_not_scored"
+    },
+    {
+      "scorecard_id": "PB-RESEARCH",
+      "protocol_id": "PB",
+      "task_type": "research",
+      "dimension_weights": {
+        "correctness": 25,
+        "coverage": 15,
+        "evidence": 20,
+        "research_quality": 30,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "not_visible_not_scored"
+    },
+    {
+      "scorecard_id": "PB-SCREEN",
+      "protocol_id": "PB",
+      "task_type": "screen",
+      "dimension_weights": {
+        "correctness": 35,
+        "coverage": 30,
+        "evidence": 15,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "not_visible_not_scored"
+    },
+    {
+      "scorecard_id": "PB-DOCUMENT",
+      "protocol_id": "PB",
+      "task_type": "document",
+      "dimension_weights": {
+        "correctness": 30,
+        "coverage": 25,
+        "evidence": 25,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 0
+      },
+      "total_weight": 100,
+      "path_policy": "not_visible_not_scored"
+    },
+    {
+      "scorecard_id": "PB-MULTI",
+      "protocol_id": "PB",
+      "task_type": "multi_turn",
+      "dimension_weights": {
+        "correctness": 25,
+        "coverage": 15,
+        "evidence": 15,
+        "research_quality": 15,
+        "deliverable": 10,
+        "multi_turn": 20
+      },
+      "total_weight": 100,
+      "path_policy": "not_visible_not_scored"
+    },
+    {
+      "scorecard_id": "ARCH-DATA",
+      "protocol_id": "ARCH",
+      "task_type": "data",
+      "dimension_weights": {
+        "correctness": 40,
+        "coverage": 15,
+        "evidence": 15,
+        "research_quality": 0,
+        "deliverable": 10,
+        "multi_turn": 0,
+        "functional_path": 10,
+        "failure_recovery": 5,
+        "efficiency": 5
+      },
+      "total_weight": 100,
+      "path_policy": "operator_assigned_mode_weighted_execution_path"
+    },
+    {
+      "scorecard_id": "ARCH-RESEARCH",
+      "protocol_id": "ARCH",
+      "task_type": "research",
+      "dimension_weights": {
+        "correctness": 20,
+        "coverage": 15,
+        "evidence": 15,
+        "research_quality": 25,
+        "deliverable": 5,
+        "multi_turn": 0,
+        "functional_path": 10,
+        "failure_recovery": 5,
+        "efficiency": 5
+      },
+      "total_weight": 100,
+      "path_policy": "operator_assigned_mode_weighted_execution_path"
+    },
+    {
+      "scorecard_id": "ARCH-SCREEN",
+      "protocol_id": "ARCH",
+      "task_type": "screen",
+      "dimension_weights": {
+        "correctness": 25,
+        "coverage": 25,
+        "evidence": 10,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 0,
+        "functional_path": 10,
+        "failure_recovery": 5,
+        "efficiency": 5
+      },
+      "total_weight": 100,
+      "path_policy": "operator_assigned_mode_weighted_execution_path"
+    },
+    {
+      "scorecard_id": "ARCH-DOCUMENT",
+      "protocol_id": "ARCH",
+      "task_type": "document",
+      "dimension_weights": {
+        "correctness": 25,
+        "coverage": 20,
+        "evidence": 20,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 0,
+        "functional_path": 5,
+        "failure_recovery": 5,
+        "efficiency": 5
+      },
+      "total_weight": 100,
+      "path_policy": "operator_assigned_mode_weighted_execution_path"
+    },
+    {
+      "scorecard_id": "ARCH-MULTI",
+      "protocol_id": "ARCH",
+      "task_type": "multi_turn",
+      "dimension_weights": {
+        "correctness": 20,
+        "coverage": 10,
+        "evidence": 10,
+        "research_quality": 10,
+        "deliverable": 10,
+        "multi_turn": 20,
+        "functional_path": 10,
+        "failure_recovery": 5,
+        "efficiency": 5
+      },
+      "total_weight": 100,
+      "path_policy": "operator_assigned_mode_weighted_execution_path"
+    }
+  ],
+  "contract_count": 15,
+  "unique_weight_vector_count": 10,
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "rc2_policy": {
+    "autonomous_routing_scored": false,
+    "functional_path_interpretation": "quality_and_completeness_of_execution_within_operator_assigned_mode",
+    "efficiency_missingness": "symmetric_task_level_exclusion_and_95_percent_coverage_adjustment",
+    "dimension_weights_unchanged": true
+  }
+}

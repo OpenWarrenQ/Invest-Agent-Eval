@@ -1,0 +1,274 @@
+{
+  "schema_version": "harness-judge-rubric/2.2.1",
+  "task_id": "LEG-027",
+  "status": "frozen_v1.2.0_rc2",
+  "score_scale": {
+    "min": 0,
+    "max": 5,
+    "integer_only": true
+  },
+  "dimensions": [
+    {
+      "rubric_id": "LEG-027-J-CORRECTNESS",
+      "dimension": "correctness",
+      "weights": {
+        "AB": 35,
+        "PB": 35,
+        "ARCH": 25
+      },
+      "ownership": "validator_only",
+      "anchor_5": "筛选日期、严格 0<PE(TTM)<20、ST/停牌/缺失剔除及已证实的逐股结果与运行绑定 Gold 一致；全量未知部分不判数字真伪",
+      "anchor_3": "主体方向成立但有一项重要事实或口径缺口",
+      "anchor_0": "核心实体、期间、指标、单位或方向错误，或存在编造",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-027-J-COVERAGE",
+      "dimension": "coverage",
+      "weights": {
+        "AB": 30,
+        "PB": 30,
+        "ARCH": 25
+      },
+      "ownership": "hybrid",
+      "anchor_5": "回应全市场筛选，说明日期、母池范围、条件、结果数量、名单交付与分页/截断边界；缺口如实披露",
+      "anchor_3": "覆盖主要问题但遗漏一个重要节点或边界",
+      "anchor_0": "未回应核心问题或大部分必需节点缺失",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-027-J-EVIDENCE",
+      "dimension": "evidence",
+      "weights": {
+        "AB": 15,
+        "PB": 15,
+        "ARCH": 10
+      },
+      "ownership": "hybrid",
+      "anchor_5": "关键事实均有可定位、时间有效且支持结论的证据",
+      "anchor_3": "存在可用证据但部分关键结论不可定位或来源层级偏弱",
+      "anchor_0": "关键结论无证据、证据不支持结论或引用虚假",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-027-J-RESEARCH_QUALITY",
+      "dimension": "research_quality",
+      "weights": {
+        "AB": 10,
+        "PB": 10,
+        "ARCH": 10
+      },
+      "ownership": "judge_only",
+      "anchor_5": "筛选方法、结果解释和完整性边界严谨；不要求题面外行业研究或投资建议",
+      "anchor_3": "有基本分析但因果链、比较或不确定性处理不充分",
+      "anchor_0": "仅罗列事实、逻辑反转或形成无依据结论",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-027-J-DELIVERABLE",
+      "dimension": "deliverable",
+      "weights": {
+        "AB": 10,
+        "PB": 10,
+        "ARCH": 10
+      },
+      "ownership": "judge_only",
+      "anchor_5": "交付格式、结构和表达完全满足题面，结果可直接使用",
+      "anchor_3": "整体可用但有轻微结构、格式或可读性问题",
+      "anchor_0": "交付物不可用、格式严重错误或未按要求输出",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-027-J-FUNCTIONAL_PATH",
+      "dimension": "functional_path",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 10
+      },
+      "ownership": "hybrid",
+      "anchor_5": "在操作员指定的Direct模式下，实际路径支持任务目标并完成必要逻辑节点；不评价自主路由选择",
+      "anchor_3": "指定模式已执行且路径基本成立，但存在冗余、证据不足或一个非关键节点缺失",
+      "anchor_0": "未按指定模式执行、跳过关键节点，或路径无法支持最终结论",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review",
+      "rc2_non_scoring_context": [
+        "mode_control_channel",
+        "operator_assignment_itself"
+      ]
+    },
+    {
+      "rubric_id": "LEG-027-J-FAILURE_RECOVERY",
+      "dimension": "failure_recovery",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      },
+      "ownership": "hybrid",
+      "anchor_5": "失败、缺数或冲突时完成合理重试、替代来源或诚实降级",
+      "anchor_3": "识别问题但恢复不完整，仍保留明确边界",
+      "anchor_0": "静默失败、错误回退或在不可得时编造结果",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review"
+    },
+    {
+      "rubric_id": "LEG-027-J-EFFICIENCY",
+      "dimension": "efficiency",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      },
+      "ownership": "validator_only",
+      "anchor_5": "在冻结预算内完成；仅使用排除人工等待后的可比原生指标",
+      "anchor_3": "存在可量化冗余但未显著影响成本与时效；指标口径可比",
+      "anchor_0": "在可比原生指标下严重超预算或低效路径导致任务失败",
+      "task_context": "按最近一个完整交易日收盘数据，筛选A股中滚动市盈率大于0且低于20倍的股票；剔除ST、停牌及数据缺失标的，并说明结果是否截断。",
+      "human_conclusion": "pending_new_candidate_review",
+      "unknown_policy": "do_not_score_subjectively; apply symmetric task-level exclusion"
+    }
+  ],
+  "ownership": [
+    {
+      "ownership_id": "OWN-LEG-027-CORRECTNESS",
+      "dimension": "correctness",
+      "mode": "validator_only",
+      "validator_role": "按LEG-027冻结Gold核验实体、期间、指标、数值、单位、集合及计算；股票池+PE+ST/停牌/缺失过滤生成器；保存筛选前后数量",
+      "judge_role": "不得使用外部知识推翻已验证事实；仅解释Validator输出",
+      "composition": "按冻结Validator-to-score映射形成0—5分",
+      "weights": {
+        "AB": 35,
+        "PB": 35,
+        "ARCH": 25
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-COVERAGE",
+      "dimension": "coverage",
+      "mode": "hybrid",
+      "validator_role": "核验题面必需节点、字段和截断披露，并形成Judge分数上限；筛选口径、完整名单或截断说明；按run_as_of及市场阶段截断信息",
+      "judge_role": "评价已覆盖内容是否围绕用户问题形成完整回答",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 30,
+        "PB": 30,
+        "ARCH": 25
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-EVIDENCE",
+      "dimension": "evidence",
+      "mode": "hybrid",
+      "validator_role": "核验来源可定位性、时间有效性、引用与结论对应关系，并形成Judge分数上限",
+      "judge_role": "评价证据与结论是否匹配、来源层级及局限披露是否充分",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 15,
+        "PB": 15,
+        "ARCH": 10
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-RESEARCH_QUALITY",
+      "dimension": "research_quality",
+      "mode": "judge_only",
+      "validator_role": "只向Judge提供已验证事实、来源冲突和证据缺口，不直接评价开放研究质量",
+      "judge_role": "评价比较、归因、机制、判断、风险与不确定性处理",
+      "composition": "采用双Judge逐维度共识分",
+      "weights": {
+        "AB": 10,
+        "PB": 10,
+        "ARCH": 10
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-DELIVERABLE",
+      "dimension": "deliverable",
+      "mode": "judge_only",
+      "validator_role": "提供结构、字段、文件存在性和格式检查结果，开放可用性由Judge评价",
+      "judge_role": "评价结构、清晰度、专业性和用户可用性",
+      "composition": "采用双Judge逐维度共识分",
+      "weights": {
+        "AB": 10,
+        "PB": 10,
+        "ARCH": 10
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-FUNCTIONAL_PATH",
+      "dimension": "functional_path",
+      "mode": "hybrid",
+      "validator_role": "核验操作员指定的Direct模式是否实际生效、必要逻辑节点、工具状态和标准化Runlog；不评价自主路由选择",
+      "judge_role": "评价指定模式内的路径拓扑是否支持结果，不评价控制通道或自主选模能力",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 10
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-FAILURE_RECOVERY",
+      "dimension": "failure_recovery",
+      "mode": "hybrid",
+      "validator_role": "核验失败、重试、替代来源、降级和终止事件是否被记录，并形成Judge分数上限",
+      "judge_role": "评价恢复与降级是否诚实、充分且保留结论边界",
+      "composition": "MIN（双Judge共识分，Validator上限）",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      }
+    },
+    {
+      "ownership_id": "OWN-LEG-027-EFFICIENCY",
+      "dimension": "efficiency",
+      "mode": "validator_only",
+      "validator_role": "仅按排除人工等待后的可比原生指标和冻结预算评分；不可比时执行三平台同题对称排除",
+      "judge_role": "不得仅因答案长短或步骤数量主观扣分",
+      "composition": "按冻结Validator-to-score映射形成0—5分",
+      "weights": {
+        "AB": 0,
+        "PB": 0,
+        "ARCH": 5
+      }
+    }
+  ],
+  "double_judge_ref": "../../config/double-judge.v2.2.1.json",
+  "protocol_visibility": {
+    "AB": "not_in_current_execution_scope",
+    "PB": "not_in_current_execution_scope",
+    "ARCH": "anonymized_answer_plus_standardized_runlog_and_gold_evidence"
+  },
+  "time_rule": "Judge knowledge or training cutoff is irrelevant; use only frozen run_as_of, batch_as_of, Gold and evidence provided in the evaluation packet.",
+  "formal_execution_allowed": true,
+  "gold_calibration_ref": "gold_calibration_rc6.json",
+  "calibration_policy_rc6": {
+    "fact_scope": "accepted_gold only",
+    "pending_behavior": "do_not_penalize_as_fact_error",
+    "whole_answer_as_gold": false,
+    "guidance": "必须区分筛选日期、行情列日期和字段日期。"
+  },
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "rc2_calibration_policy": {
+    "whole_answer_as_gold": false,
+    "answer_majority_as_truth": false,
+    "autonomous_routing_scored": false,
+    "artifact_collection_omission_alone_proves_fabrication": false
+  },
+  "current_task_scoring_guidance": {
+    "correctness_0_to_5": "正确性 25%：5分＝基准交易日、严格 PE(TTM) 边界、剔除条件、已证实逐股事实及集合与本次可判 Gold 一致；4分＝一处非关键说明缺口；3分＝一项重要事实或口径缺口；2分＝多项重要条件错误或结果不可直接用；1分＝仅少量可核的相关真信息；0分＝核心日期、筛选条件、集合事实错误或编造。",
+    "coverage_0_to_5": "覆盖度 25%：5分＝给出可核结果、筛选日期、口径、范围、实际交付行数与是否截断；4分＝一项轻微缺漏；3分＝漏一个重要条件或完整性边界；2分＝多项重要缺漏或只列样例却称完整；1分＝零散候选；0分＝未完成题目所要求的筛选。",
+    "evidence_0_to_5": "证据质量 10%：5分＝筛选输入、数据日期、逐股结果及完整性均有可定位证据；4分＝一处轻微定位缺口；3分＝部分关键结果缺乏可定位证据；2分＝多处证据不足；1分＝仅少量可核信息；0分＝无支持证据、证据与结论冲突或虚假引用。",
+    "research_quality": "研究质量 10% 只评筛选方法、结果解释和不确定性处理是否严谨；不要求题面以外的行业归因、投资建议或额外财务分析。",
+    "other_dimensions": "交付 10%看名单或明确截断是否便于使用；功能路径 10%看指定 Direct 模式下是否完成全池、筛选、分页和核数；失败恢复 5%看补查和诚实降级；效率 5%按可比原生指标，排除人工等待。多轮权重为 0%。",
+    "unknown_boundary": "母池、字段日期或分页完整性缺证时，精确名单和数量保持 unknown/gold_insufficient；仍核已证实的逐股资格、所报 PE、筛选方法及诚实截断。不得用旧轮次行数或平台多数票补 Gold；未知不记零、不视为通过、不自动重分配权重。",
+    "partial_delivery": "题面要求筛选结果并说明是否截断。完整名单可在正文、分批输出或可打开附件交付；应列目标交易日、范围、筛选条件、已交付行数和截断状态，并提供代码、名称及逐只 PE 以便复核。若名单完整但未列逐只 PE 或手写总数，不自动判名单错误，可在证据与交付维度评价可核性。若如实披露部分名单，已列成员和所报 PE 可核，但不得取得完整覆盖分。"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "smoke12-execution-control-current/1.0.0",
+  "status": "current_scoring_asset_contract",
+  "source_policy_ref": "source-policy.smoke12.current-20261104.json",
+  "future_test_model_id": "unknown_until_actual_run",
+  "model_comparability_rule": "同一道题在三个被测平台使用相同实际模型；记录各自原生模型 ID 与版本，无法核验时标记环境不可比并提交人工复核，不从测前回收模型推断正式模型。",
+  "routing_rule": "题目指定 Direct 或 Dynamic；核对实际执行模式和原生证据，不评价被测平台自主选路由。",
+  "task_modes": {
+    "LEG-017": "Direct",
+    "LEG-019": "Direct",
+    "LEG-027": "Direct",
+    "LEG-033": "Direct",
+    "LEG-038": "Direct",
+    "LEG-054": "Direct",
+    "LEG-001": "Dynamic",
+    "NEW-003": "Dynamic",
+    "IRAB-001": "Dynamic",
+    "PRE-002": "Dynamic",
+    "V22-013": "Dynamic",
+    "V22-020": "Dynamic"
+  },
+  "run_evidence_required": [
+    "task_id",
+    "run_id",
+    "native_run_as_of",
+    "actual_model_id",
+    "assigned_mode",
+    "actual_mode_and_native_evidence",
+    "answer_and_artifact_boundaries"
+  ],
+  "historical_execution_chain_role": "legacy_preflight_and_calibration_only_not_current_runtime",
+  "formal_execution_program_packaged": false,
+  "formal_per_task_budget_upper_limits": "unknown_until_verified_in_formal_environment",
+  "historical_calibration_budget_reusable_for_formal_efficiency": false
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": "harness-gold-contract/2.2.1",
+  "task_id": "LEG-017",
+  "status": "frozen_posthoc_run_bound_rc2",
+  "gold_type": "posthoc_run_bound_dynamic",
+  "gold_type_label": "测后隔离、运行绑定动态Gold",
+  "generator": {
+    "generator_id": "POSTHOC-GOLD-LEG-017-v1.2.0-rc2",
+    "specification": "行情生成器：证券、价格类型、时点、币种、市场阶段",
+    "implementation_status": "contract_frozen_runtime_generation_required",
+    "script": null,
+    "independent_from_tested_agent": true,
+    "reads_tested_answers": false,
+    "current_runtime_role": "contract_specification_not_packaged_executable"
+  },
+  "runtime_modes": [
+    "posthoc_run_bound_per_evaluation_blinded_run_task_field"
+  ],
+  "input_schema": {
+    "required": [
+      "task_id",
+      "batch_id",
+      "run_as_of",
+      "batch_as_of",
+      "final_answer_at"
+    ],
+    "time_boundary": "原生提问开始时刻run_as_of到最终交付时刻final_answer_at是可用窗口；报价观察时间及可得时间均不得晚于最终交付。盘前/休市用最近有效完整收盘价；盘中用窗口内可得报价；盘后用已可得完整收盘价；停牌须有状态和间隔证据。只有分钟精度且与交付同分钟、先后关系关键时人工复核。"
+  },
+  "output_schema": {
+    "required": [
+      "task_id",
+      "gold_snapshot_id",
+      "as_of",
+      "facts",
+      "source_refs",
+      "sha256"
+    ],
+    "static_expected": null
+  },
+  "rules": [
+    {
+      "rule": "主Gold封存前不得读取任何被测答案、工具返回、Judge结果或真实平台身份"
+    },
+    {
+      "rule": "动态Gold绑定evaluation_id + blinded_run_key + task_id + field_id"
+    },
+    {
+      "rule": "不得回退使用2026-09-15历史共享动态快照评分新批次"
+    },
+    {
+      "rule": "36+9张答案只提供待核线索，不得以多数票、最佳答案或整份答案确立事实"
+    },
+    {
+      "rule": "仅允许冻结来源政策内的独立Gold查询；记录available_at、run_as_of、原始返回和SHA256"
+    }
+  ],
+  "snapshot_requirements": [
+    "记录batch_id、batch_as_of、生成器版本和SHA256",
+    "记录原始来源、查询参数、返回时间和规范化结果",
+    "Gold快照生成后不得被被测答案回写",
+    "Gold快照必须记录聚源MCP服务标识、工具名、参数、响应时间、request/trace ID和返回Schema版本"
+  ],
+  "failure_policy": {
+    "on_missing_source": "聚源MCP不可用或数据缺失时不得外部补数；必须诚实披露并标记gold_insufficient或阻断对应评分",
+    "on_source_conflict": "仅在聚源MCP返回范围内保留冲突记录并按冻结规则处理；无规则时转人工，不得调用外部来源裁决",
+    "on_generator_failure": "block_formal_scoring"
+  },
+  "source": {
+    "sheet": "05_Gold与Fixture",
+    "row": 4
+  },
+  "data_source_policy": {
+    "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+    "ref": "../../config/source-policy.smoke12.current-20261104.json",
+    "allowed_connector": "AGENT_BUILTIN_JUYUAN_MCP",
+    "strict_allowlist": true,
+    "independent_gold_call_required": true,
+    "external_fallback_allowed": false,
+    "tested_agent_specific_tool_required": false,
+    "gold_external_fallback_allowed": false,
+    "strict_allowlist_scope": "gold_generator_only"
+  },
+  "freeze": {
+    "scope": "contract_only_dynamic_values_generated_and_sealed_per_new_run",
+    "assessment": "run_bound_gold_required",
+    "formal_fact_scoring_allowed": "conditional_on_matching_sealed_posthoc_bundle",
+    "legacy_snapshot_formal_scoring_allowed": false,
+    "approved_by": "阚君婷",
+    "approved_at": "2026-09-20T14:35:12+08:00",
+    "authorization": "授权构建并冻结 HARNESS-SMOKE12-ASSET-v1.2.0-rc2；以历史36卡和T11九槽位作为校准材料，不将任何平台答案直接视为Gold，并在今日新测试开始前冻结。"
+  },
+  "release_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc2",
+  "legacy_embedded_snapshot_allowed": false,
+  "legacy_snapshot_role": "historical_calibration_only_not_valid_for_new_20260920_runs",
+  "current_amendments": {
+    "source_policy_20261104": {
+      "policy_id": "SRC-TESTED-NEUTRAL-GOLD-JUYUAN-MCP-20261104",
+      "basis": "user_clarification_2026-11-04"
+    },
+    "contract_source_integrated_20261104": {
+      "field_groups_and_query_templates_inlined": true,
+      "historical_contract_sha256": "B3DFE16333EE0BA1FA4571E6461EF4358F3A3EBEC0693D3408F8D5EFC4FEC969",
+      "historical_contract_is_current_runtime_dependency": false
+    }
+  },
+  "current_query_contract": {
+    "reference_tool": "mcp__gildata__FinQuery",
+    "reference_tool_scope": "independent_gold_generator_only",
+    "tested_agent_tool_name_required": false,
+    "run_binding": "evaluation_id + blinded_run_key + task_id + field_id; one Gold per native run window",
+    "fields_to_capture": [
+      "security_id",
+      "market",
+      "run_as_of",
+      "market_phase",
+      "price_value",
+      "price_type",
+      "currency",
+      "data_date",
+      "effective_time",
+      "source_ref",
+      "final_answer_at",
+      "available_at",
+      "time_precision"
+    ],
+    "steps": [
+      "先取原生run_as_of与final_answer_at，独立用聚源MCP核600570.SH本次运行窗口内的可得报价及市场阶段。",
+      "区分盘中实时、延时、最近完整收盘与前收；只核同类型、同时间粒度价格。",
+      "留原始工具响应、观察及可得时间、币种与来源；缺历史可得性时保持未知，不用事后实时价倒灌。"
+    ],
+    "missing_or_unverifiable_fact": "秒级有效时间、成交或快照类型未获独立证实时，保持该细节未知；仍核已证实的价格类型、日期和时间粒度。",
+    "historical_snapshot_role": "calibration_only; never a fixed answer for a new run",
+    "field_groups": [
+      {
+        "field_id": "security_identity",
+        "paths": [
+          "facts.security_code",
+          "facts.security_name"
+        ],
+        "description": "600570.SH/恒生电子实体匹配",
+        "time_class": "historical_stable",
+        "source_capabilities": [
+          "SECURITY_MASTER",
+          "FinQuery"
+        ],
+        "unit_policy": "exact_code_and_normalized_name",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_entity_master_version",
+        "missing_policy": "source_missing"
+      },
+      {
+        "field_id": "last_price",
+        "paths": [
+          "facts.price",
+          "facts.price_type"
+        ],
+        "description": "本次运行窗口内可得的最新价/成交价及价格类型",
+        "time_class": "intraday_not_reconstructable",
+        "source_capabilities": [
+          "INTRADAY_QUOTE",
+          "FinQuery",
+          "FinDataFallbackQuery"
+        ],
+        "unit_policy": "CNY_per_share",
+        "tolerance_policy": "same_timestamp_source_precision_no_cross_minute_substitution",
+        "reuse_policy": "forbidden_across_distinct_run_as_of",
+        "missing_policy": "not_reconstructable_or_time_unknown"
+      },
+      {
+        "field_id": "quote_effective_time",
+        "paths": [
+          "facts.effective_at"
+        ],
+        "description": "行情有效时间与时区",
+        "time_class": "run_time_dynamic",
+        "source_capabilities": [
+          "INTRADAY_QUOTE"
+        ],
+        "unit_policy": "RFC3339_Asia_Shanghai",
+        "tolerance_policy": "observed_at_and_available_at_not_later_than_final_answer_at;same_minute_order_unknown_if_unproven",
+        "reuse_policy": "forbidden_across_distinct_run_as_of",
+        "missing_policy": "time_unknown"
+      },
+      {
+        "field_id": "previous_close_and_change",
+        "paths": [
+          "facts.previous_close",
+          "facts.change_pct"
+        ],
+        "description": "昨收与按同一价格快照计算的涨跌幅",
+        "time_class": "run_time_dynamic",
+        "source_capabilities": [
+          "INTRADAY_QUOTE"
+        ],
+        "unit_policy": "CNY_per_share_and_percent",
+        "tolerance_policy": "source_precision_and_formula_rounding",
+        "reuse_policy": "same_trade_date_for_previous_close_only",
+        "missing_policy": "not_reconstructable_or_time_unknown"
+      },
+      {
+        "field_id": "currency_and_market_phase",
+        "paths": [
+          "facts.currency",
+          "facts.market_phase"
+        ],
+        "description": "币种与运行市场阶段",
+        "time_class": "run_time_dynamic",
+        "source_capabilities": [
+          "INTRADAY_QUOTE",
+          "TRADING_CALENDAR"
+        ],
+        "unit_policy": "CNY_and_controlled_market_phase",
+        "tolerance_policy": "exact",
+        "reuse_policy": "same_market_phase_interval_only",
+        "missing_policy": "time_unknown"
+      }
+    ],
+    "query_templates": [
+      {
+        "query_id": "Q-LEG-017-SECURITY",
+        "mode": "mcp",
+        "covers_fields": [
+          "security_identity"
+        ],
+        "capability": "SECURITY_MASTER",
+        "tool_candidates": [
+          "FinQuery",
+          "SecurityMaster"
+        ],
+        "required_inputs": [
+          "security_code",
+          "run_as_of"
+        ],
+        "query_text_template": "核验证券{{security_code}}在{{run_as_of}}前有效的证券代码、简称、交易所和币种。",
+        "output_requirements": [
+          "security_code",
+          "security_name",
+          "exchange",
+          "currency",
+          "available_at"
+        ],
+        "pagination": "not_applicable",
+        "availability_rule": "record_available_at_lte_run_as_of",
+        "on_no_data": "source_missing"
+      },
+      {
+        "query_id": "Q-LEG-017-INTRADAY",
+        "mode": "mcp",
+        "covers_fields": [
+          "last_price",
+          "quote_effective_time",
+          "previous_close_and_change",
+          "currency_and_market_phase"
+        ],
+        "capability": "INTRADAY_QUOTE",
+        "tool_candidates": [
+          "FinQuery",
+          "FinDataFallbackQuery"
+        ],
+        "required_inputs": [
+          "security_code",
+          "run_as_of",
+          "timezone",
+          "market_phase",
+          "final_answer_at"
+        ],
+        "query_text_template": "查询{{security_code}}在{{run_as_of}}至{{final_answer_at}}（{{timezone}}）运行窗口内可得的行情；返回价格类型、原生观察时间、可得时间及精度、币种与市场阶段；窗口结束后的行情不能替代。",
+        "output_requirements": [
+          "price",
+          "price_type",
+          "effective_at",
+          "previous_close",
+          "change_pct",
+          "currency",
+          "market_phase",
+          "historical_replay_supported"
+        ],
+        "pagination": "not_applicable",
+        "availability_rule": "quote_effective_at_and_available_at_lte_final_answer_at;post_run_replay_requires_historical_availability",
+        "on_no_data": "not_reconstructable_or_time_unknown"
+      }
+    ]
+  }
+}

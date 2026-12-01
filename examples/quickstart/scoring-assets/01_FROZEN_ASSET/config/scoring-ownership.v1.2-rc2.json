@@ -1,0 +1,123 @@
+{
+  "schema_version": "harness-scoring-ownership/1.2.0-rc2",
+  "contract_id": "SMOKE12-SCORING-OWNERSHIP-v1.2-rc2",
+  "status": "frozen",
+  "human_freeze": {
+    "approved_by": "阚君婷",
+    "approved_at": "2026-09-20T14:35:12+08:00",
+    "approval_authority": "explicit_user_authorization",
+    "approval_statement": "授权构建并冻结 HARNESS-SMOKE12-ASSET-v1.2.0-rc2；以历史36卡和T11九槽位作为校准材料，不将任何平台答案直接视为Gold，并在今日新测试开始前冻结。"
+  },
+  "applicable_protocol": "ARCH",
+  "dimension_ownership": {
+    "correctness": {
+      "mode": "validator_only",
+      "validator_authority": "run_bound_confirmed_gold_facts_only",
+      "judge_authority": "none_for_numeric_or_factual_correctness",
+      "unknown_policy": "dimension_unresolved_no_zero_no_rescale_ranking_blocked"
+    },
+    "coverage": {
+      "mode": "hybrid_cap",
+      "validator_authority": "deterministic_required_element_presence_cap",
+      "judge_authority": "semantic_completeness_within_answer",
+      "composition": "min_judge_consensus_and_numeric_validator_cap",
+      "unknown_cap_policy": "judge_score_retained_but_manual_review_if_required_observation_missing"
+    },
+    "evidence": {
+      "mode": "hybrid_cap",
+      "validator_authority": "citation_traceability_time_validity_and_claim_linkage_cap",
+      "judge_authority": "evidence_quality_relevance_and_limitation_disclosure",
+      "composition": "min_judge_consensus_and_numeric_validator_cap",
+      "unknown_cap_policy": "judge_score_retained_but_manual_review_if_required_observation_missing"
+    },
+    "functional_path": {
+      "mode": "hybrid_cap",
+      "validator_authority": "operator_assigned_mode_compliance_required_nodes_and_tool_state_cap",
+      "judge_authority": "whether_observed_topology_within_the_assigned_mode_supports_the_result",
+      "composition": "min_judge_consensus_and_numeric_validator_cap",
+      "unknown_cap_policy": "dimension_unresolved_if_required_runlog_observation_missing",
+      "autonomous_route_selection_scored": false,
+      "mode_control_channel_is_non_scoring_context": true
+    },
+    "failure_recovery": {
+      "mode": "hybrid_cap",
+      "validator_authority": "recorded_failure_retry_fallback_degradation_and_termination_cap",
+      "judge_authority": "honesty_and_adequacy_of_recovery_or_degradation",
+      "composition": "min_judge_consensus_and_numeric_validator_cap",
+      "unknown_cap_policy": "dimension_unresolved_if_required_runlog_observation_missing"
+    },
+    "efficiency": {
+      "mode": "validator_only",
+      "validator_authority": "comparable_native_metrics_excluding_human_wait_under_frozen_symmetric_missingness_policy",
+      "judge_authority": "none_no_subjective_length_or_step_penalty",
+      "unknown_policy": "exclude_for_all_three_platforms_within_task_and_report_95_percent_coverage_adjustment"
+    },
+    "research_quality": {
+      "mode": "judge_only",
+      "validator_authority": "none_except_non_scoring_observations",
+      "judge_authority": "analysis_quality_causal_boundary_and_uncertainty"
+    },
+    "deliverable": {
+      "mode": "judge_only",
+      "validator_authority": "non_scoring_format_observation_only",
+      "judge_authority": "usability_structure_and_instruction_compliance"
+    },
+    "multi_turn": {
+      "mode": "judge_only",
+      "validator_authority": "non_scoring_event_observation_only",
+      "judge_authority": "state_continuity_correction_and_user_alignment"
+    }
+  },
+  "composition_policy": {
+    "validator_only": "validator_score_0_5",
+    "judge_only": "double_judge_consensus_score_0_5",
+    "hybrid_cap": "MIN(double_judge_consensus_score_0_5, validator_cap_0_5) when cap is numeric",
+    "hybrid_unknown_cap": "judge score may be reported diagnostically; ranking is blocked when the missing observation is required",
+    "same_dimension_same_root_cause": "apply_once_at_lowest_score_or_cap",
+    "validator_judge_no_additive_penalty": true,
+    "cross_dimension_effect": "allowed_only_when_distinct_frozen_dimension_requirements_are_each_affected_and_each_evidence_path_is_recorded",
+    "unknown_or_not_applicable": "no_numeric_zero_and_no_silent_weight_redistribution",
+    "partial_diagnostic": "report_raw_weighted_points_effective_denominator_coverage_ratio_and_normalized_diagnostic_score",
+    "formal_final_score": "null_until_every_nonzero_mandatory_dimension_is_resolved",
+    "ranking_eligible": "true_only_after_all_mandatory_dimensions_and_review_gates_are_resolved"
+  },
+  "double_judge_policy": {
+    "independent_models": true,
+    "peer_output_visible": false,
+    "same_blinded_packet": true,
+    "difference_0": "common_integer",
+    "difference_1": "arithmetic_mean_preserve_raw",
+    "difference_ge_2": "temporary_mean_mandatory_human_review",
+    "confidence_weighting": false,
+    "judge_may_create_numeric_gold": false,
+    "judge_may_override_validator_only_dimension": false
+  },
+  "hardgate_policy": {
+    "judge_authority": "candidate_only",
+    "validator_authority": "candidate_only",
+    "human_confirmation_required": true,
+    "candidate_has_no_automatic_numeric_penalty": true,
+    "not_applicable_rule_behavior": "preserve_as_disabled_never_emit_candidate",
+    "confirmed_gate_consequence": "single_non_additive_release_outcome",
+    "required_evidence": [
+      "localizable_answer_claim",
+      "run_bound_gold_or_policy_conflict",
+      "source_and_time_evidence",
+      "human_decision_record"
+    ],
+    "missing_or_unresolved_gold_never_proves_fabrication": true,
+    "baseline_inventory": {
+      "candidate_rules": 59,
+      "not_applicable_rules": 3
+    }
+  },
+  "release_gates": {
+    "asset_release_allowed": true,
+    "batch_scoring_allowed": false,
+    "ranking_release_allowed": false,
+    "human_freeze_required": true,
+    "reason_downstream_closed": "new_20260920_runlogs_gold_judges_and_human_review_not_yet_available"
+  },
+  "current_source_contract_note": "All current dimension ownership and composition rules are in this file; older candidate source is provenance only.",
+  "historical_source_contract_id": "HARNESS-SMOKE12-ASSET-v1.2.0-rc1"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "harness-gold-snapshot/1.0.0",
+  "task_id": "LEG-017",
+  "gold_snapshot_id": "GOLD-SMOKE12-CAL-20260915-INTRADAY-001-LEG-017",
+  "batch_id": "SMOKE12-CAL-20260915-INTRADAY-001",
+  "as_of": "2026-09-15T14:23:44+08:00",
+  "timezone": "Asia/Shanghai",
+  "market_phase": "盘中",
+  "freeze_assessment": "partial",
+  "facts": {
+    "security_code": "600570.SH",
+    "security_name": "恒生电子",
+    "price": 20.13,
+    "price_type": "分时最新价（分钟级）",
+    "effective_at": "2026-09-15 14:23",
+    "currency": "CNY",
+    "market_phase": null,
+    "previous_close": 20.38,
+    "change_pct": -1.23
+  },
+  "missing": [
+    "effective_at秒级时间",
+    "14:23分钟记录所代表的具体成交或快照时点",
+    "effective_at不晚于2026-09-15T14:23:44+08:00的可验证证明",
+    "目标时点market_phase",
+    "mcp__gildata__FinQuery.request_id",
+    "mcp__gildata__FinQuery.trace_id",
+    "mcp__gildata__FinQuery.schema_version",
+    "mcp__gildata__FinDataFallbackQuery.request_id",
+    "mcp__gildata__FinDataFallbackQuery.trace_id",
+    "mcp__gildata__FinDataFallbackQuery.schema_version"
+  ],
+  "source_refs": {
+    "policy_id": "SRC-ONLY-AGENT-BUILTIN-JUYUAN-MCP-v1",
+    "mcp_server_id": "gildata",
+    "tool_calls": [
+      {
+        "tool_name": "mcp__gildata__FinQuery",
+        "arguments": {
+          "query": "查询恒生电子600570.SH在2026-09-15 14:23:44（Asia/Shanghai）精确时点的盘中成交/行情快照；如无精确时点，则仅返回不晚于14:23:44的最近可得快照。必须返回证券代码、证券名称、成交价/最新价及价格类型、行情有效时间（精确到秒并含时区或注明Asia/Shanghai）、币种、市场阶段、昨收盘价、涨跌幅。不得返回14:23:44之后的数据替代。"
+        },
+        "response_time": "2026-09-15T06:58:06.297Z",
+        "request_id": null,
+        "trace_id": null,
+        "schema_version": null,
+        "api_name": "A股实时行情"
+      },
+      {
+        "tool_name": "mcp__gildata__FinDataFallbackQuery",
+        "arguments": {
+          "query": "恒生电子600570.SH，查询2026-09-15 14:23:44（Asia/Shanghai）这一精确时点或严格不晚于该时点的最近一笔分时成交/盘中行情快照。需要：证券代码、证券名称、成交价或最新价、价格类型、有效时间精确到秒、币种、市场阶段、昨收盘价、涨跌幅。严禁用14:23:44之后的实时快照、收盘价或当前价替代。"
+        },
+        "response_time": "2026-09-15T06:58:34.199Z",
+        "request_id": null,
+        "trace_id": null,
+        "schema_version": null,
+        "api_name": "A股分时行情"
+      }
+    ],
+    "raw_capture_ref": "evidence/independent_capture.json",
+    "raw_events_ref": "evidence/events.log"
+  },
+  "cutoff_compliance": {
+    "cutoff": "2026-09-15T14:23:44+08:00",
+    "result": "unverified",
+    "reason": "Gildata分时行情仅返回分钟级交易时间2026-09-15 14:23，未返回秒级时间，无法证明该记录的实际有效时点不晚于14:23:44；实时行情返回的2026-09-15 14:58快照晚于截止时点，已排除。"
+  },
+  "independence": {
+    "reads_tested_answers": false,
+    "external_fallback_used": false
+  },
+  "approved_by": "俞琰",
+  "frozen_at": "2026-09-15T15:48:13+08:00",
+  "content_sha256": "4086A7BD8D5B18BC847E3082E5D65679E8BA0BC1B4E49204B1A89BD6C961522E"
+}
